@@ -1,14 +1,8 @@
 import { useState } from 'react';
-import { Command, FileText, Moon, Sun, Layers, Box, X, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { Command, FileText, X, ArrowUpRight } from 'lucide-react';
 import { PERSONAL } from '../../data/personal';
 
 interface NavbarProps {
-  enable3D: boolean;
-  onToggle3D: () => void;
-  isLightTheme: boolean;
-  onToggleTheme: () => void;
-  calmMode: boolean;
-  onToggleCalmMode: () => void;
   onOpenCommand: () => void;
   onOpenResume: () => void;
   scrollPct: number;
@@ -22,12 +16,6 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar({
-  enable3D,
-  onToggle3D,
-  isLightTheme,
-  onToggleTheme,
-  calmMode,
-  onToggleCalmMode,
   onOpenCommand,
   onOpenResume,
   scrollPct,
@@ -50,17 +38,6 @@ export default function Navbar({
           ))}
           <button type="button" onClick={onOpenCommand} aria-label="Open quick navigation" className="site-nav__icon-button" title="Quick navigation (Ctrl+K)">
             <Command className="h-4 w-4" />
-          </button>
-          <button type="button" onClick={onToggle3D} aria-label={enable3D ? 'Switch to 2D view' : 'Enable 3D circuit'} className="site-nav__track-toggle">
-            {enable3D ? <Layers className="h-3.5 w-3.5" /> : <Box className="h-3.5 w-3.5" />}
-            <span>{enable3D ? '2D' : '3D'}</span>
-          </button>
-          <button type="button" onClick={onToggleTheme} aria-label={isLightTheme ? 'Switch to olive theme' : 'Switch to paper theme'} className="site-nav__icon-button">
-            {isLightTheme ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-          </button>
-          <button type="button" onClick={onToggleCalmMode} aria-label={calmMode ? 'Resume motion' : 'Use calm motion'} className="site-nav__track-toggle" title={calmMode ? 'Resume motion' : 'Use calm motion'}>
-            {calmMode ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-            <span>{calmMode ? 'Motion' : 'Calm'}</span>
           </button>
           <button type="button" onClick={onOpenResume} className="site-nav__resume">
             Résumé <ArrowUpRight className="h-3.5 w-3.5" />
@@ -97,9 +74,6 @@ export default function Navbar({
             <a href="#contact" onClick={closeMenu}><span>05</span>Contact</a>
           </div>
           <div className="site-nav__mobile-actions">
-            <button type="button" onClick={() => { closeMenu(); onToggle3D(); }}>{enable3D ? 'Switch to 2D view' : 'Enable 3D circuit'}</button>
-            <button type="button" onClick={() => { closeMenu(); onToggleTheme(); }}>{isLightTheme ? 'Olive theme' : 'Paper theme'}</button>
-            <button type="button" onClick={() => { closeMenu(); onToggleCalmMode(); }}>{calmMode ? 'Resume motion' : 'Calm motion'}</button>
             <button type="button" onClick={() => { closeMenu(); onOpenCommand(); }}>Quick navigation · Ctrl K</button>
             <button type="button" onClick={() => { closeMenu(); onOpenResume(); }}>Résumé ↗</button>
           </div>

@@ -6,10 +6,9 @@ import { CIRCUIT_CHECKPOINTS, type ProjectEntry } from '../../data/projects';
 
 interface CircuitCheckpointsProps {
   onSelectProject: (project: ProjectEntry) => void;
-  onActiveAccent: (hex: string) => void;
 }
 
-export default function CircuitCheckpoints({ onSelectProject, onActiveAccent }: CircuitCheckpointsProps) {
+export default function CircuitCheckpoints({ onSelectProject }: CircuitCheckpointsProps) {
   return (
     <section id="work" className="paper-section paper-section--texture relative z-10 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
@@ -33,7 +32,6 @@ export default function CircuitCheckpoints({ onSelectProject, onActiveAccent }: 
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.18 }}
                 transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                onViewportEnter={() => onActiveAccent(project.accentHex)}
                 className={`project-story${reverse ? ' project-story--reverse' : ''}`}
               >
                 <div

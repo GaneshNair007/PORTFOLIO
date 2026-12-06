@@ -44,24 +44,25 @@ The result uses original page structure, color values, photographs, and code. It
 
 ### Composition
 
-1. **Starting grid:** portrait-led hero, oversized title, topographic texture, and a small three-chapter index.
-2. **Circuit:** scroll-driven track and formula-car silhouette, then eight asymmetrical project case files. Since the linked project repositories supplied no usable screenshots, these are typographic editorial covers rather than fabricated product interfaces.
+1. **Starting grid:** cinematic, real racing photography; an oversized Ganesh Nair wordmark; minimal navigation; restrained lime details; and a small three-chapter index.
+2. **Work in motion:** eight asymmetrical project case files. The earlier game-like 3D car scene and renderer controls are removed from the active experience. Since the linked project repositories supplied no usable screenshots, the cards remain factual editorial covers rather than fabricated product interfaces.
 3. **Race record:** one large genuine award portrait, followed by a clear results ledger that distinguishes wins, ranked placements, selections, completion, and participation.
 4. **Garage and learning log:** in-development work is separated from completed demos. Credentials retain their actual images and verification links where supplied.
-5. **Off track:** genuine event photographs and personal context. The helmet-to-face lens remains interactive, but both layers are labelled placeholders until matching photographs exist.
+5. **Off track:** Ganesh’s available Build With Codex photograph provides the genuine personal portrait and the interactive face reveal. The missing helmet image remains a labelled placeholder.
 6. **Finish line:** large Ganesh Nair wordmark, degree and institution, and direct contact links.
 
 ### Motion and access
 
-- On desktop, scrolling advances the car along a spline and moves the camera; the course supports reverse scrolling.
-- A manual 2D route is available. It is selected by default on mobile or when reduced motion is requested.
-- Calm motion and theme controls remain available in navigation.
+- Scroll progress and editorial transitions carry visitors through the experience; the racing photograph uses a restrained crop rather than a simulated game camera.
+- The navigation stays minimal and removes renderer, theme, and motion-dashboard toggles.
 - Project evidence, certificates, and menus have buttons or links with accessible labels; images use descriptive alternative text.
 - `prefers-reduced-motion` disables smooth scrolling and shortens CSS transitions. Touch devices do not receive the custom cursor.
 
 ### Asset rules
 
-- Use only Ganesh’s repository photographs and the original certificate images currently available.
+- Keep `ganesh-ieee-trophy.jpg` exclusively in the IEEE second-place achievement.
+- Use `ganesh-build-codex.jpg` as Ganesh’s genuine personal portrait. The referenced `IMG_1899.jpeg` was not available in the workspace or attachment folders.
+- The racing scene uses a credited, Unsplash-licensed photograph; it does not reuse Lando Norris’s imagery or branding.
 - Do not invent project screenshots or replace certificates with regenerated artwork.
 - Add the Bharat Builds Tour certificate only from its original image file; the participation record may remain text-only until then.
 - Add the helmet reveal photographs only as a matched pair with the same framing.
