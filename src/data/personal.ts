@@ -24,8 +24,10 @@ export const PERSONAL = {
   ],
   media: {
     helmetPlaceholderSvg: true,
+    profilePath: '/images/portrait/ganesh-personal.jpg',
     helmetCustomPath: '/images/portrait/helmet.jpg',
-    facePath: '/images/portrait/ganesh-ieee-trophy.jpg',
+    profilePath: '/images/portrait/ganesh-personal.jpg',
+    facePath: '/images/portrait/ganesh-personal.jpg',
     codexPhotoPath: '/images/portrait/ganesh-build-codex.jpg',
     ieeePhotoPath: '/images/portrait/ganesh-ieee-trophy.jpg',
     avatarUrl: 'https://avatars.githubusercontent.com/u/232020027?v=4',
