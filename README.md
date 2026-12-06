@@ -1,27 +1,40 @@
-# Ganesh Nair — 3D Interactive Developer Portfolio
+# Ganesh Nair — Building What’s Next
 
-An Awwwards-inspired, performance-first **3D Interactive Portfolio** built with **React 19, TypeScript, Vite, React Three Fiber, Custom GLSL Shaders, Lenis, Framer Motion, and Tailwind CSS v4**, following the **“Flashy Entry, Fast Access”** architecture.
+An editorial portfolio shaped around a scroll-driven racing circuit, real project records, and Ganesh’s own photographs. Built with React 19, TypeScript, Vite, React Three Fiber, Three.js, Framer Motion, Lenis, and Tailwind CSS v4.
 
-## Highlights
+## Experience
 
-- **Custom GLSL Kinetic Core (`Scene3D`)**: Iridescent procedural TorusKnot + Geodesic Cage + Orbital Telemetry Rings + 340 GPU Sparkles responding smoothly to pointer parallax and scroll progress.
-- **Adaptive 2D / Reduced-Motion Fallback**: Automatically activates clean 2D aurora mode on mobile (`< 768px`) or `prefers-reduced-motion: reduce`, with an instant **View 2D / Enable 3D** toggle in the persistent top navbar and a bottom-right **Shader Palette / X-Ray / Calm** HUD dock.
-- **All 25 Public Repositories**: Showcases 12 flagship case studies with 3D-tilt specular cards (`Jarvis`, `switch-AI`, `CORTEX Cloud Autopilot`, `NAYAN`, `AgriKavach`, `VOSTOK`, `AURA`, `CalmQueue`, `Carbonerra`, `QuantumRescue`, `Voxbento`, `H₂S Monitor`) plus a searchable, category-filterable archive of all 25 projects.
-- **Accessible Resume Modal**: Instant structured engineering CV with Print / Save to PDF support.
-- **Photo Drop-In Slots**: Drop personal/hackathon images into `public/photos/hackathon.jpg` or `public/photos/workspace.jpg` (or `public/photos/portrait.jpg`) to populate the gallery automatically.
+- A full-screen starting grid with topographic linework, a real portrait, restrained navigation, and a scroll-linked 3D circuit on desktop.
+- Eight featured case files: Ship Court HQ, Signal Atlas, CORTEX Cloud Autopilot, CarbonTerra, VOSTOK, AI SRE, AURA, and CalmQueue.
+- The car follows a Catmull–Rom spline in both scroll directions. A 2D route remains available for touch devices, reduced-motion preferences, and manual switching.
+- An editorial race record, an image-led certificate viewer, a searchable project archive, and a separate development garage.
+- An accessible helmet reveal interaction with clearly labelled image slots until the matching photo pair is supplied.
+- A final identity screen with direct LinkedIn, GitHub, email, and résumé access.
 
-## Local Development
+Project covers are typographic editorial panels because the linked project repositories did not provide usable product screenshots. They show verified project names and details; they do not imitate application screens. Add genuine screenshots in a future update when available.
+
+## Local development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-## Production Build & Firebase / Vercel Deployment
+## Build
 
 ```bash
 npm run build
 ```
 
-- **Firebase Hosting**: Update `.firebaserc` with your Firebase project ID, then run `firebase deploy --only hosting`.
-- **Vercel**: Connect the repository; `vercel.json` is preconfigured for SPA routing.
+## Media
+
+- `public/images/portrait/ganesh-ieee-trophy.jpg` — award portrait.
+- `public/images/portrait/ganesh-build-codex.jpg` — Build With Codex event portrait.
+- `public/images/achievements/` — supplied event certificates and participation evidence.
+- `public/images/certificates/` — available credential images. The IBM Python Project credential remains text-only and links to its credential record.
+
+The Bharat Builds Tour participation is included as a text record; its certificate image was not present in the accessible attachment or repository files during this update. The helmet reveal needs two matching portraits before it can show a photographic reveal.
+
+## Hosting
+
+The app builds to `dist/`. Firebase Hosting is configured for a single-page application in `firebase.json`; `.firebaserc` still needs the intended Firebase project ID. `vercel.json` is also present for Vercel deployments.

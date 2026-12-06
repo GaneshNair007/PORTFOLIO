@@ -26,9 +26,9 @@ export default function App() {
     return isDesktop && !reduced;
   });
 
-  const [isLightTheme, setIsLightTheme] = useState(false);
+  const [isLightTheme, setIsLightTheme] = useState(true);
   const [calmMode, setCalmMode] = useState(false);
-  const [activeAccentHex, setActiveAccentHex] = useState('#ff4d29');
+  const [activeAccentHex, setActiveAccentHex] = useState('#c3d94b');
   const [scrollPct, setScrollPct] = useState(0);
   const [selectedProject, setSelectedProject] = useState<ProjectEntry | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -120,6 +120,8 @@ export default function App() {
         onToggle3D={() => setEnable3D((v) => !v)}
         isLightTheme={isLightTheme}
         onToggleTheme={() => setIsLightTheme((t) => !t)}
+        calmMode={calmMode}
+        onToggleCalmMode={() => setCalmMode((c) => !c)}
         onOpenCommand={() => setCommandOpen(true)}
         onOpenResume={() => setResumeOpen(true)}
         scrollPct={scrollPct}
@@ -127,8 +129,6 @@ export default function App() {
 
       <main className="relative z-10">
         <StartingGridHero
-          enable3D={enable3D}
-          onToggle3D={() => setEnable3D((v) => !v)}
           onOpenCommand={() => setCommandOpen(true)}
         />
         <CircuitCheckpoints
@@ -142,21 +142,6 @@ export default function App() {
         <HelmetRevealSection />
         <FinishLineSection onOpenResume={() => setResumeOpen(true)} />
       </main>
-
-      {enable3D && (
-        <div className="no-print fixed right-5 bottom-5 z-40 hidden md:flex items-center border border-[var(--border)] bg-[var(--surface)]/95 rounded-sm divide-x divide-[var(--border)]">
-          <span className="px-3 py-1.5 font-mono-tech text-[11px] text-[var(--ink)]">
-            F1 Lap {Math.min(Math.round((scrollPct / 0.56) * 100), 100)}%
-          </span>
-          <button
-            type="button"
-            onClick={() => setCalmMode((c) => !c)}
-            className="px-3 py-1.5 font-mono-tech text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
-          >
-            {calmMode ? 'Resume' : 'Calm'}
-          </button>
-        </div>
-      )}
 
       <CommandPalette
         open={commandOpen}

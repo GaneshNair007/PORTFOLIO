@@ -46,15 +46,15 @@ export default function SkillsAndArchive({ onSelectProject }: SkillsAndArchivePr
   }, []);
 
   return (
-    <section id="archive" className="relative z-10 py-16 sm:py-24">
+    <section id="archive" className="paper-section relative z-10 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8 space-y-16">
         {/* Honest Independent Skills Foundation */}
         <div className="border-t border-[var(--border)] pt-12">
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="font-mono-tech text-xs text-[var(--accent)]">HONEST SKILL PROFILE</p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-[var(--ink)] sm:text-4xl">
-                Independent foundations vs. project exposure
+              <p className="section-kicker">Skills · in practice</p>
+              <h2 className="section-heading mt-5 text-5xl sm:text-6xl">
+                Learn by <em>building.</em>
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[var(--ink-muted)]">
                 {PERSONAL.aiAssistedWorkflowNote}
@@ -63,8 +63,8 @@ export default function SkillsAndArchive({ onSelectProject }: SkillsAndArchivePr
 
             <div className="lg:col-span-7 grid gap-4 sm:grid-cols-3">
               {PERSONAL.independentSkills.map((grp) => (
-                <div key={grp.group} className="editorial-surface rounded-sm p-4">
-                  <h3 className="font-display text-sm font-bold text-[var(--ink)]">{grp.group}</h3>
+                <div key={grp.group} className="skill-profile-group">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">{grp.group}</h3>
                   <ul className="mt-3 space-y-2">
                     {grp.items.map((item) => (
                       <li
@@ -88,9 +88,9 @@ export default function SkillsAndArchive({ onSelectProject }: SkillsAndArchivePr
         <div>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="font-mono-tech text-xs text-[var(--accent)]">COMPLETE REPOSITORY LEDGER</p>
-              <h2 className="mt-2 font-display text-3xl font-bold text-[var(--ink)] sm:text-4xl">
-                Projects, prototypes &amp; coursework ({ALL_REPOSITORIES.length})
+              <p className="section-kicker">Project archive · {ALL_REPOSITORIES.length} case files</p>
+              <h2 className="section-heading mt-4 text-5xl sm:text-6xl">
+                All the <em>other turns.</em>
               </h2>
             </div>
             <p className="font-mono-tech text-xs text-[var(--ink-muted)]">

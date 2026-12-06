@@ -78,7 +78,7 @@ function createKerbTexture() {
   const ctx = canvas.getContext('2d');
   if (ctx) {
     for (let y = 0; y < 8; y++) {
-      ctx.fillStyle = y % 2 === 0 ? '#e11d48' : '#f4f2ed';
+      ctx.fillStyle = y % 2 === 0 ? '#bf5e47' : '#e7e2d3';
       ctx.fillRect(0, y * 32, 64, 32);
     }
   }
@@ -120,102 +120,91 @@ function F1Car({
 }) {
   return (
     <group ref={carRef}>
-      {/* Floor plank */}
-      <mesh position={[0, 0.14, 0]}>
-        <boxGeometry args={[0.92, 0.05, 2.75]} />
-        <meshStandardMaterial color="#18181b" roughness={0.5} metalness={0.4} />
+      <mesh position={[0, 0.14, -0.02]}>
+        <boxGeometry args={[1.52, 0.08, 2.78]} />
+        <meshStandardMaterial color="#20251f" roughness={0.82} metalness={0.14} />
       </mesh>
 
-      {/* Main sculpted chassis */}
-      <mesh position={[0, 0.28, -0.05]}>
-        <boxGeometry args={[0.46, 0.24, 2.35]} />
-        <meshStandardMaterial color="#e11d1d" roughness={0.25} metalness={0.65} />
+      {/* Low, tapered body with a narrow nose and wider rear shoulders. */}
+      <mesh position={[0, 0.29, -0.24]} rotation={[Math.PI / 2, 0, 0]}>
+        <cylinderGeometry args={[0.19, 0.42, 1.62, 8, 1]} />
+        <meshStandardMaterial color="#364238" roughness={0.3} metalness={0.48} />
+      </mesh>
+      <mesh position={[0, 0.27, 0.72]} rotation={[Math.PI / 2, 0, 0]}>
+        <coneGeometry args={[0.2, 1.18, 8]} />
+        <meshStandardMaterial color="#465640" roughness={0.28} metalness={0.46} />
       </mesh>
 
-      {/* Tapered nosecone */}
-      <mesh position={[0, 0.24, 1.32]} rotation={[0.12, 0, 0]}>
-        <boxGeometry args={[0.3, 0.16, 0.85]} />
-        <meshStandardMaterial color="#e11d1d" roughness={0.25} metalness={0.7} />
-      </mesh>
-
-      {/* Front wing */}
-      <mesh position={[0, 0.14, 1.66]}>
-        <boxGeometry args={[1.38, 0.04, 0.36]} />
-        <meshStandardMaterial color="#141418" roughness={0.3} metalness={0.6} />
-      </mesh>
-      <mesh position={[-0.68, 0.2, 1.66]}>
-        <boxGeometry args={[0.04, 0.14, 0.36]} />
-        <meshStandardMaterial color={accentHex} emissive={accentHex} emissiveIntensity={0.4} />
-      </mesh>
-      <mesh position={[0.68, 0.2, 1.66]}>
-        <boxGeometry args={[0.04, 0.14, 0.36]} />
-        <meshStandardMaterial color={accentHex} emissive={accentHex} emissiveIntensity={0.4} />
-      </mesh>
-
-      {/* Sidepods */}
-      <mesh position={[-0.36, 0.26, -0.15]}>
-        <boxGeometry args={[0.28, 0.2, 1.15]} />
-        <meshStandardMaterial color="#1f1f26" roughness={0.35} metalness={0.55} />
-      </mesh>
-      <mesh position={[0.36, 0.26, -0.15]}>
-        <boxGeometry args={[0.28, 0.2, 1.15]} />
-        <meshStandardMaterial color="#1f1f26" roughness={0.35} metalness={0.55} />
-      </mesh>
-
-      {/* Halo & Airbox */}
-      <mesh position={[0, 0.48, -0.25]}>
-        <boxGeometry args={[0.22, 0.22, 0.65]} />
-        <meshStandardMaterial color="#e11d1d" roughness={0.3} metalness={0.6} />
-      </mesh>
-      <mesh position={[0, 0.44, 0.22]} rotation={[Math.PI / 2, 0, 0]}>
-        <torusGeometry args={[0.18, 0.025, 8, 20, Math.PI]} />
-        <meshStandardMaterial color="#27272a" roughness={0.3} metalness={0.8} />
-      </mesh>
-
-      {/* Driver helmet inside cockpit */}
-      <mesh position={[0, 0.44, 0.08]}>
-        <sphereGeometry args={[0.11, 16, 16]} />
-        <meshStandardMaterial color="#f4f2ed" roughness={0.15} metalness={0.8} />
-      </mesh>
-
-      {/* Rear DRS Wing */}
-      <mesh position={[0, 0.64, -1.26]}>
-        <boxGeometry args={[0.98, 0.05, 0.28]} />
-        <meshStandardMaterial color="#111115" roughness={0.3} metalness={0.7} />
-      </mesh>
-      <mesh position={[-0.46, 0.45, -1.26]}>
-        <boxGeometry args={[0.04, 0.42, 0.3]} />
-        <meshStandardMaterial color="#e11d1d" roughness={0.3} />
-      </mesh>
-      <mesh position={[0.46, 0.45, -1.26]}>
-        <boxGeometry args={[0.04, 0.42, 0.3]} />
-        <meshStandardMaterial color="#e11d1d" roughness={0.3} />
-      </mesh>
-
-      {/* Rear rain / energy LED */}
-      <mesh position={[0, 0.22, -1.38]}>
-        <boxGeometry args={[0.08, 0.08, 0.04]} />
-        <meshBasicMaterial color="#ff2e17" />
-      </mesh>
-
-      {/* 4 Wheels */}
-      {[
-        [-0.62, 0.21, 1.02],
-        [0.62, 0.21, 1.02],
-        [-0.64, 0.23, -0.95],
-        [0.64, 0.23, -0.95],
-      ].map(([wx, wy, wz], idx) => (
-        <mesh
-          key={idx}
-          ref={(el) => {
-            wheelRefs.current[idx] = el;
-          }}
-          position={[wx, wy, wz]}
-          rotation={[0, 0, Math.PI / 2]}
-        >
-          <cylinderGeometry args={[idx >= 2 ? 0.23 : 0.21, idx >= 2 ? 0.23 : 0.21, 0.22, 20]} />
-          <meshStandardMaterial color="#18181b" roughness={0.75} metalness={0.2} />
+      {/* Sidepods and dark cockpit. */}
+      {[-0.42, 0.42].map((x) => (
+        <mesh key={x} position={[x, 0.3, -0.23]} rotation={[Math.PI / 2, 0, 0]}>
+          <capsuleGeometry args={[0.19, 0.7, 4, 10]} />
+          <meshStandardMaterial color="#283129" roughness={0.38} metalness={0.42} />
         </mesh>
+      ))}
+      <mesh position={[0, 0.46, -0.12]} rotation={[Math.PI / 2, 0, 0]}>
+        <capsuleGeometry args={[0.16, 0.48, 4, 12]} />
+        <meshStandardMaterial color="#171c18" roughness={0.22} metalness={0.5} />
+      </mesh>
+      <mesh position={[0, 0.53, 0.08]}>
+        <sphereGeometry args={[0.105, 18, 14]} />
+        <meshStandardMaterial color={accentHex} roughness={0.25} metalness={0.25} />
+      </mesh>
+      <mesh position={[0, 0.51, 0.08]} rotation={[0, 0, 0]}>
+        <torusGeometry args={[0.17, 0.022, 8, 18, Math.PI]} />
+        <meshStandardMaterial color="#aeb4a3" roughness={0.25} metalness={0.85} />
+      </mesh>
+
+      {/* Front wing, end plates, and nose stripe. */}
+      <mesh position={[0, 0.16, 1.48]}>
+        <boxGeometry args={[1.88, 0.045, 0.34]} />
+        <meshStandardMaterial color="#1a201b" roughness={0.36} metalness={0.45} />
+      </mesh>
+      {[-0.9, 0.9].map((x) => (
+        <mesh key={x} position={[x, 0.25, 1.48]}>
+          <boxGeometry args={[0.045, 0.18, 0.34]} />
+          <meshStandardMaterial color={accentHex} roughness={0.32} metalness={0.35} />
+        </mesh>
+      ))}
+      <mesh position={[0, 0.39, 0.82]}>
+        <boxGeometry args={[0.045, 0.018, 0.7]} />
+        <meshStandardMaterial color={accentHex} roughness={0.4} metalness={0.18} />
+      </mesh>
+
+      {/* Rear wing and support plane. */}
+      <mesh position={[0, 0.67, -1.3]}>
+        <boxGeometry args={[1.34, 0.055, 0.26]} />
+        <meshStandardMaterial color="#1b211c" roughness={0.34} metalness={0.52} />
+      </mesh>
+      <mesh position={[0, 0.52, -1.28]}>
+        <boxGeometry args={[0.07, 0.28, 0.14]} />
+        <meshStandardMaterial color="#707967" roughness={0.45} metalness={0.56} />
+      </mesh>
+      <mesh position={[0, 0.23, -1.43]}>
+        <boxGeometry args={[0.12, 0.08, 0.035]} />
+        <meshBasicMaterial color="#d16d52" />
+      </mesh>
+
+      {/* Exposed slick tires and restrained metal hubs. */}
+      {[
+        [-0.7, 0.23, 0.95],
+        [0.7, 0.23, 0.95],
+        [-0.72, 0.24, -0.96],
+        [0.72, 0.24, -0.96],
+      ].map(([wx, wy, wz], idx) => (
+        <group key={idx} position={[wx, wy, wz]}>
+          <mesh
+            ref={(el) => { wheelRefs.current[idx] = el; }}
+            rotation={[0, 0, Math.PI / 2]}
+          >
+            <cylinderGeometry args={[idx >= 2 ? 0.3 : 0.25, idx >= 2 ? 0.3 : 0.25, 0.25, 28]} />
+            <meshStandardMaterial color="#171a17" roughness={0.82} metalness={0.12} />
+          </mesh>
+          <mesh position={[idx % 2 === 0 ? -0.132 : 0.132, 0, 0]} rotation={[0, Math.PI / 2, 0]}>
+            <torusGeometry args={[idx >= 2 ? 0.2 : 0.165, 0.016, 6, 20]} />
+            <meshStandardMaterial color="#838c7b" roughness={0.42} metalness={0.72} />
+          </mesh>
+        </group>
       ))}
     </group>
   );
@@ -233,15 +222,20 @@ function CircuitRig({
   const smoothProgressRef = useRef(0);
   const { camera } = useThree();
 
-  const { curve, roadGeo, leftKerbGeo, rightKerbGeo, centerLineGeo, kerbTex, checkerTex } =
+  const { curve, roadGeo, leftKerbGeo, rightKerbGeo, leftLineGeo, rightLineGeo, leftRunoffGeo, rightRunoffGeo, leftBarrierGeo, rightBarrierGeo, kerbTex, checkerTex } =
     useMemo(() => {
       const c = new THREE.CatmullRomCurve3(CIRCUIT_CONTROL_POINTS, false, 'catmullrom', 0.45);
       return {
         curve: c,
-        roadGeo: buildRibbonGeometry(c, 3.6, 320, 0, 0),
-        leftKerbGeo: buildRibbonGeometry(c, 0.36, 320, 0.015, -1.96),
-        rightKerbGeo: buildRibbonGeometry(c, 0.36, 320, 0.015, 1.96),
-        centerLineGeo: buildRibbonGeometry(c, 0.07, 320, 0.012, 0),
+        roadGeo: buildRibbonGeometry(c, 7.2, 480, 0, 0),
+        leftKerbGeo: buildRibbonGeometry(c, 0.48, 480, 0.02, -3.86),
+        rightKerbGeo: buildRibbonGeometry(c, 0.48, 480, 0.02, 3.86),
+        leftLineGeo: buildRibbonGeometry(c, 0.045, 480, 0.018, -3.44),
+        rightLineGeo: buildRibbonGeometry(c, 0.045, 480, 0.018, 3.44),
+        leftRunoffGeo: buildRibbonGeometry(c, 2.3, 480, -0.012, -5.25),
+        rightRunoffGeo: buildRibbonGeometry(c, 2.3, 480, -0.012, 5.25),
+        leftBarrierGeo: buildRibbonGeometry(c, 0.13, 480, 0.28, -6.75),
+        rightBarrierGeo: buildRibbonGeometry(c, 0.13, 480, 0.28, 6.75),
         kerbTex: createKerbTexture(),
         checkerTex: createCheckeredTexture(),
       };
@@ -253,8 +247,8 @@ function CircuitRig({
       const pos = curve.getPointAt(t);
       const tangent = curve.getTangentAt(t).normalize();
       const right = new THREE.Vector3().crossVectors(tangent, new THREE.Vector3(0, 1, 0)).normalize();
-      const markerPos = pos.clone().addScaledVector(right, 2.55);
-      markerPos.y += 0.65;
+      const markerPos = pos.clone().addScaledVector(right, 4.65);
+      markerPos.y += 0.48;
       return { id: cp.id, pos: markerPos, hex: cp.accentHex };
     });
   }, [curve]);
@@ -317,32 +311,31 @@ function CircuitRig({
 
   return (
     <>
-      <fog
-        attach="fog"
-        args={[isLightTheme ? '#f4f2ed' : '#0b0b0d', 18, 62]}
-      />
-      <ambientLight intensity={isLightTheme ? 1.15 : 0.75} />
-      <directionalLight position={[18, 28, 12]} intensity={1.8} color="#fff7ed" />
-      <pointLight position={[0, 10, 0]} intensity={1.2} color={activeAccentHex} />
+      <fog attach="fog" args={[isLightTheme ? '#e6e3d7' : '#202a23', 32, 98]} />
+      <ambientLight intensity={isLightTheme ? 1.35 : 0.86} />
+      <directionalLight position={[18, 28, 12]} intensity={2.25} color="#f4f1df" />
+      <directionalLight position={[-14, 9, -20]} intensity={0.52} color="#d0d6bb" />
 
       {/* Ground plane */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]}>
         <planeGeometry args={[180, 180]} />
         <meshStandardMaterial
-          color={isLightTheme ? '#e4dfd5' : '#09090b'}
+          color={isLightTheme ? '#7b866f' : '#252d25'}
           roughness={0.95}
         />
       </mesh>
 
-      {/* Subtle motorsport grid */}
-      <gridHelper
-        args={[140, 48, isLightTheme ? '#cfc9bc' : '#1f1f27', isLightTheme ? '#d9d4c9' : '#141419']}
-        position={[0, -0.03, 0]}
-      />
+      {/* Wide runoff shoulders keep the road grounded in a circuit environment. */}
+      <mesh geometry={leftRunoffGeo}>
+        <meshStandardMaterial color={isLightTheme ? '#849075' : '#303a31'} roughness={0.96} />
+      </mesh>
+      <mesh geometry={rightRunoffGeo}>
+        <meshStandardMaterial color={isLightTheme ? '#849075' : '#303a31'} roughness={0.96} />
+      </mesh>
 
       {/* Asphalt Circuit Ribbon */}
       <mesh geometry={roadGeo}>
-        <meshStandardMaterial color="#1f2026" roughness={0.85} metalness={0.12} />
+        <meshStandardMaterial color={isLightTheme ? '#343a34' : '#353c34'} roughness={0.9} metalness={0.06} />
       </mesh>
 
       {/* Red-and-white Racing Kerbs */}
@@ -353,30 +346,39 @@ function CircuitRig({
         <meshStandardMaterial map={kerbTex} roughness={0.6} />
       </mesh>
 
-      {/* Center racing guide line */}
-      <mesh geometry={centerLineGeo}>
-        <meshBasicMaterial color="#e4e4e7" transparent opacity={0.22} />
+      {/* Painted track boundaries and low safety rails. */}
+      <mesh geometry={leftLineGeo}>
+        <meshBasicMaterial color="#e7e2d3" transparent opacity={0.72} />
+      </mesh>
+      <mesh geometry={rightLineGeo}>
+        <meshBasicMaterial color="#e7e2d3" transparent opacity={0.72} />
+      </mesh>
+      <mesh geometry={leftBarrierGeo}>
+        <meshStandardMaterial color="#555f50" roughness={0.7} metalness={0.22} />
+      </mesh>
+      <mesh geometry={rightBarrierGeo}>
+        <meshStandardMaterial color="#555f50" roughness={0.7} metalness={0.22} />
       </mesh>
 
       {/* Start Grid Arch */}
       <group position={[startPos.x, 0, startPos.z]}>
-        <mesh position={[-2.1, 1.5, 0]}>
+        <mesh position={[-3.75, 1.5, 0]}>
           <boxGeometry args={[0.18, 3, 0.18]} />
-          <meshStandardMaterial color="#27272a" />
+          <meshStandardMaterial color="#4b5648" />
         </mesh>
-        <mesh position={[2.1, 1.5, 0]}>
+        <mesh position={[3.75, 1.5, 0]}>
           <boxGeometry args={[0.18, 3, 0.18]} />
-          <meshStandardMaterial color="#27272a" />
+          <meshStandardMaterial color="#4b5648" />
         </mesh>
         <mesh position={[0, 2.9, 0]}>
-          <boxGeometry args={[4.4, 0.42, 0.25]} />
-          <meshStandardMaterial color="#111115" />
+          <boxGeometry args={[7.8, 0.42, 0.25]} />
+          <meshStandardMaterial color="#242c25" />
         </mesh>
         {/* 5 F1 start gantry lights */}
         {[-1.2, -0.6, 0, 0.6, 1.2].map((lx, i) => (
           <mesh key={i} position={[lx, 2.9, 0.15]}>
             <sphereGeometry args={[0.09, 12, 12]} />
-            <meshBasicMaterial color="#ff2e17" />
+            <meshBasicMaterial color="#c3d94b" />
           </mesh>
         ))}
       </group>
@@ -387,15 +389,19 @@ function CircuitRig({
         <meshBasicMaterial map={checkerTex} />
       </mesh>
 
-      {/* Checkpoint Turn Pylons */}
+      {/* Small trackside turn boards replace glowing game-style pylons. */}
       {checkpointMarkers.map((mk) => (
         <group key={mk.id} position={[mk.pos.x, mk.pos.y, mk.pos.z]}>
-          <mesh>
-            <boxGeometry args={[0.16, 1.3, 0.16]} />
-            <meshStandardMaterial color="#27272a" />
+          <mesh position={[0, -0.12, 0]}>
+            <boxGeometry args={[0.12, 0.82, 0.12]} />
+            <meshStandardMaterial color="#515a4b" roughness={0.74} />
           </mesh>
-          <mesh position={[0, 0.72, 0]}>
-            <sphereGeometry args={[0.14, 12, 12]} />
+          <mesh position={[0, 0.42, 0]}>
+            <boxGeometry args={[0.62, 0.38, 0.12]} />
+            <meshStandardMaterial color="#263026" roughness={0.68} />
+          </mesh>
+          <mesh position={[0, 0.42, 0.068]}>
+            <boxGeometry args={[0.44, 0.045, 0.018]} />
             <meshBasicMaterial color={mk.hex} />
           </mesh>
         </group>

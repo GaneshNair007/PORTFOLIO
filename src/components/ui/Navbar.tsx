@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Command, FileText, Moon, Sun, Box, Layers, X } from 'lucide-react';
+import { Command, FileText, Moon, Sun, Layers, Box, X, ArrowUpRight, Pause, Play } from 'lucide-react';
 import { PERSONAL } from '../../data/personal';
 
 interface NavbarProps {
@@ -7,18 +7,18 @@ interface NavbarProps {
   onToggle3D: () => void;
   isLightTheme: boolean;
   onToggleTheme: () => void;
+  calmMode: boolean;
+  onToggleCalmMode: () => void;
   onOpenCommand: () => void;
   onOpenResume: () => void;
   scrollPct: number;
 }
 
 const NAV_LINKS = [
-  { label: 'Home', href: '#top' },
   { label: 'Projects', href: '#work' },
-  { label: 'Podium', href: '#achievements' },
+  { label: 'Race record', href: '#achievements' },
   { label: 'Certificates', href: '#certificates' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Off track', href: '#about' },
 ];
 
 export default function Navbar({
@@ -26,144 +26,87 @@ export default function Navbar({
   onToggle3D,
   isLightTheme,
   onToggleTheme,
+  calmMode,
+  onToggleCalmMode,
   onOpenCommand,
   onOpenResume,
   scrollPct,
 }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <header className="no-print fixed top-0 left-0 right-0 z-50 border-b border-[var(--border)] bg-[var(--bg)]/92 backdrop-blur-md">
-      <nav
-        aria-label="Primary navigation"
-        className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8"
-      >
-        <a
-          href="#top"
-          className="flex items-center gap-3 text-sm font-semibold tracking-tight text-[var(--ink)]"
-        >
-          <span className="font-mono-tech text-xs font-bold text-[var(--accent)]">GN/F1</span>
-          <span className="font-display text-base font-bold tracking-tight">{PERSONAL.name}</span>
+    <header className="site-nav no-print fixed top-0 left-0 right-0 z-50">
+      <nav aria-label="Primary navigation" className="mx-auto flex h-[72px] max-w-[1500px] items-center justify-between px-5 sm:px-8">
+        <a href="#top" onClick={closeMenu} className="site-nav__brand" aria-label={`${PERSONAL.name} home`}>
+          <span className="site-nav__mark">GN</span>
+          <span className="site-nav__name">{PERSONAL.name}</span>
         </a>
 
-        <div className="hidden lg:flex items-center gap-5">
+        <div className="hidden items-center gap-7 lg:flex">
           {NAV_LINKS.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-xs font-medium text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)]"
-            >
-              {item.label}
-            </a>
+            <a key={item.href} href={item.href} className="site-nav__link">{item.label}</a>
           ))}
+          <button type="button" onClick={onOpenCommand} aria-label="Open quick navigation" className="site-nav__icon-button" title="Quick navigation (Ctrl+K)">
+            <Command className="h-4 w-4" />
+          </button>
+          <button type="button" onClick={onToggle3D} aria-label={enable3D ? 'Switch to 2D view' : 'Enable 3D circuit'} className="site-nav__track-toggle">
+            {enable3D ? <Layers className="h-3.5 w-3.5" /> : <Box className="h-3.5 w-3.5" />}
+            <span>{enable3D ? '2D' : '3D'}</span>
+          </button>
+          <button type="button" onClick={onToggleTheme} aria-label={isLightTheme ? 'Switch to olive theme' : 'Switch to paper theme'} className="site-nav__icon-button">
+            {isLightTheme ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+          </button>
+          <button type="button" onClick={onToggleCalmMode} aria-label={calmMode ? 'Resume motion' : 'Use calm motion'} className="site-nav__track-toggle" title={calmMode ? 'Resume motion' : 'Use calm motion'}>
+            {calmMode ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            <span>{calmMode ? 'Motion' : 'Calm'}</span>
+          </button>
+          <button type="button" onClick={onOpenResume} className="site-nav__resume">
+            Résumé <ArrowUpRight className="h-3.5 w-3.5" />
+          </button>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onOpenCommand}
-            aria-label="Open command palette"
-            className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 font-mono-tech text-[11px] text-[var(--ink-muted)] transition-colors hover:border-[var(--ink)] hover:text-[var(--ink)] cursor-pointer"
-          >
-            <Command className="h-3.5 w-3.5" />
-            <span>K</span>
+        <div className="flex items-center gap-2 lg:hidden">
+          <button type="button" onClick={onOpenResume} aria-label="Open résumé" className="site-nav__icon-button sm:hidden">
+            <FileText className="h-4 w-4" />
           </button>
-
           <button
             type="button"
-            onClick={onToggleTheme}
-            aria-label={isLightTheme ? 'Switch to dark theme' : 'Switch to light theme'}
-            className="inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--surface)] px-2 text-[var(--ink-muted)] transition-colors hover:text-[var(--ink)] cursor-pointer"
-          >
-            {isLightTheme ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
-          </button>
-
-          <button
-            type="button"
-            onClick={onToggle3D}
-            aria-label={enable3D ? 'Switch to 2D View' : 'Enable 3D F1 Track'}
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 font-mono-tech text-[11px] text-[var(--ink)] transition-colors hover:border-[var(--accent)] cursor-pointer"
-          >
-            {enable3D ? (
-              <>
-                <Layers className="h-3.5 w-3.5 text-[var(--accent)]" />
-                <span>2D View</span>
-              </>
-            ) : (
-              <>
-                <Box className="h-3.5 w-3.5 text-[var(--accent)]" />
-                <span>3D Track</span>
-              </>
-            )}
-          </button>
-
-          <button
-            type="button"
-            onClick={onOpenResume}
-            className="hidden sm:inline-flex min-h-[36px] items-center gap-1.5 rounded-sm bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-ink)] transition-opacity hover:opacity-90 cursor-pointer"
-          >
-            <FileText className="h-3.5 w-3.5" />
-            <span>Resume</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
+            onClick={() => setMenuOpen((previous) => !previous)}
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
-            className="inline-flex lg:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--surface)] px-3 font-mono-tech text-xs text-[var(--ink)]"
+            aria-controls="mobile-menu"
+            className="site-nav__menu-button"
           >
-            {menuOpen ? <X className="h-4 w-4" /> : <span>Menu</span>}
+            {menuOpen ? <X className="h-5 w-5" /> : <span>Menu</span>}
           </button>
         </div>
       </nav>
 
-      {/* Lap progress hairline indicator */}
-      <div className="h-[2px] w-full bg-[var(--border)]/40" aria-hidden="true">
-        <div
-          className="h-full bg-[var(--accent)] transition-[width] duration-75"
-          style={{ width: `${Math.round(scrollPct * 100)}%` }}
-        />
-      </div>
+      <div className="site-nav__progress" aria-hidden="true"><span style={{ width: `${Math.round(scrollPct * 100)}%` }} /></div>
 
       {menuOpen && (
-        <div className="border-t border-[var(--border)] bg-[var(--bg)] px-4 py-4 lg:hidden">
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMenuOpen(false)}
-                className="flex min-h-[44px] items-center justify-between border-b border-[var(--border)] px-2 text-sm font-medium text-[var(--ink)]"
-              >
-                <span>{item.label}</span>
-                <span className="font-mono-tech text-xs text-[var(--ink-muted)]">Go</span>
-              </a>
+        <div id="mobile-menu" className="site-nav__mobile-menu lg:hidden">
+          <p className="section-kicker">Navigate · Ganesh Nair</p>
+          <div className="site-nav__mobile-links">
+            <a href="#top" onClick={closeMenu}><span>00</span>Home</a>
+            {NAV_LINKS.map((item, index) => (
+              <a key={item.href} href={item.href} onClick={closeMenu}><span>{String(index + 1).padStart(2, '0')}</span>{item.label}</a>
             ))}
-            <div className="mt-3 grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onOpenCommand();
-                }}
-                className="flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--surface)] text-xs font-medium text-[var(--ink)]"
-              >
-                <Command className="h-3.5 w-3.5" />
-                <span>Quick jump</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMenuOpen(false);
-                  onOpenResume();
-                }}
-                className="flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[var(--accent)] text-xs font-semibold text-[var(--accent-ink)]"
-              >
-                <FileText className="h-3.5 w-3.5" />
-                <span>Resume</span>
-              </button>
-            </div>
+            <a href="#contact" onClick={closeMenu}><span>05</span>Contact</a>
+          </div>
+          <div className="site-nav__mobile-actions">
+            <button type="button" onClick={() => { closeMenu(); onToggle3D(); }}>{enable3D ? 'Switch to 2D view' : 'Enable 3D circuit'}</button>
+            <button type="button" onClick={() => { closeMenu(); onToggleTheme(); }}>{isLightTheme ? 'Olive theme' : 'Paper theme'}</button>
+            <button type="button" onClick={() => { closeMenu(); onToggleCalmMode(); }}>{calmMode ? 'Resume motion' : 'Calm motion'}</button>
+            <button type="button" onClick={() => { closeMenu(); onOpenCommand(); }}>Quick navigation · Ctrl K</button>
+            <button type="button" onClick={() => { closeMenu(); onOpenResume(); }}>Résumé ↗</button>
+          </div>
+          <div className="site-nav__social">
+            <a href={PERSONAL.linkedinUrl} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a href={PERSONAL.githubUrl} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href={`mailto:${PERSONAL.email}`}>Email ↗</a>
           </div>
         </div>
       )}
