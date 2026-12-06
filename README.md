@@ -1,27 +1,35 @@
-# Ganesh Nair — 3D Interactive Developer Portfolio
+# Ganesh Nair — portfolio
 
-An Awwwards-inspired, performance-first **3D Interactive Portfolio** built with **React 19, TypeScript, Vite, React Three Fiber, Custom GLSL Shaders, Lenis, Framer Motion, and Tailwind CSS v4**, following the **“Flashy Entry, Fast Access”** architecture.
+A personal portfolio for selected software projects, experiments, and notes. The visual direction pairs an editorial paper-and-forest palette with a playful, animated 3D form and a searchable project archive.
 
-## Highlights
+## The experience
 
-- **Custom GLSL Kinetic Core (`Scene3D`)**: Iridescent procedural TorusKnot + Geodesic Cage + Orbital Telemetry Rings + 340 GPU Sparkles responding smoothly to pointer parallax and scroll progress.
-- **Adaptive 2D / Reduced-Motion Fallback**: Automatically activates clean 2D aurora mode on mobile (`< 768px`) or `prefers-reduced-motion: reduce`, with an instant **View 2D / Enable 3D** toggle in the persistent top navbar and a bottom-right **Shader Palette / X-Ray / Calm** HUD dock.
-- **All 25 Public Repositories**: Showcases 12 flagship case studies with 3D-tilt specular cards (`Jarvis`, `switch-AI`, `CORTEX Cloud Autopilot`, `NAYAN`, `AgriKavach`, `VOSTOK`, `AURA`, `CalmQueue`, `Carbonerra`, `QuantumRescue`, `Voxbento`, `H₂S Monitor`) plus a searchable, category-filterable archive of all 25 projects.
-- **Accessible Resume Modal**: Instant structured engineering CV with Print / Save to PDF support.
-- **Photo Drop-In Slots**: Drop personal/hackathon images into `public/photos/hackathon.jpg` or `public/photos/workspace.jpg` (or `public/photos/portrait.jpg`) to populate the gallery automatically.
+- An oversized introduction with a lightweight 3D scene and a reduced-motion-friendly 2D version.
+- Four selected projects presented as illustrated, interactive story cards.
+- A complete searchable archive of all 25 projects, with category filters.
+- About, toolkit, contact, and résumé views, designed for desktop and mobile.
+- Keyboard-accessible navigation, project details, and reduced-motion support.
 
-## Local Development
+The art direction takes cues from the spatial play of [Bruno Simon’s portfolio](https://bruno-simon.com/) and the scroll-led world building of [Aimee Xu’s Papercraft World](https://aimees-papercraft-world.com/). It uses those ideas as inspiration rather than copying either site.
 
-```bash
+## Built with
+
+React, TypeScript, Vite, React Three Fiber, Three.js, Framer Motion, Tailwind CSS, and Lucide.
+
+## Run locally
+
+```sh
 npm install
 npm run dev
 ```
 
-## Production Build & Firebase / Vercel Deployment
+Create a production build with:
 
-```bash
+```sh
 npm run build
+npm run preview
 ```
 
-- **Firebase Hosting**: Update `.firebaserc` with your Firebase project ID, then run `firebase deploy --only hosting`.
-- **Vercel**: Connect the repository; `vercel.json` is preconfigured for SPA routing.
+## Hosting
+
+The repository includes Firebase Hosting configuration for the Vite `dist` output. Before deploying, replace the placeholder project ID in `.firebaserc` with the Firebase project you want to use, then run the Firebase deploy command from an authenticated environment.

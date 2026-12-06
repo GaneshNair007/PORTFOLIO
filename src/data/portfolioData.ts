@@ -29,7 +29,7 @@ export interface ProjectEntry {
 export const PROFILE = {
   name: 'Ganesh Nair',
   handle: 'GaneshNair007',
-  role: 'AI Systems Architect & Full-Stack Engineer',
+  role: 'AI & ML Student · Software Developer',
   education: 'B.Tech Artificial Intelligence & Machine Learning · Symbiosis Institute of Technology (SIT), Pune',
   location: 'Pune, India',
   email: 'nairganesh134@gmail.com',
@@ -37,9 +37,9 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/ganesh-nair-8ab1a5378/',
   avatarUrl: 'https://avatars.githubusercontent.com/u/232020027?v=4',
   tagline:
-    'Engineering autonomous agent swarms, local-first AI runtimes, and verifiable computer vision pipelines with software honesty.',
+    'I build software that makes complex problems easier to work with, from computer vision in the field to AI tools that keep people in control.',
   philosophy:
-    'Software honesty, rigorous testing, and verifiable execution — from deterministic policy guardrails and Merkle audit ledgers to INT8 edge vision and sub-second WebRTC streams.',
+    'I care about clear interfaces, thoughtful engineering, and making technology useful in the places people actually need it.',
   heroMetrics: [
     { label: 'Public Repositories', value: '25+' },
     { label: 'Live Deployments', value: '7' },

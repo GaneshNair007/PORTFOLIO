@@ -18,32 +18,32 @@ const THEME_PALETTES: Record<
   { colorA: string; colorB: string; rim: string; ring: string; light: string }
 > = {
   cyber: {
-    colorA: '#0ea5e9',
-    colorB: '#8b5cf6',
-    rim: '#67e8f9',
-    ring: '#38bdf8',
-    light: '#38bdf8',
+    colorA: '#d8f36a',
+    colorB: '#fa7658',
+    rim: '#f3e8c9',
+    ring: '#d8f36a',
+    light: '#fa7658',
   },
   quantum: {
-    colorA: '#7c3aed',
-    colorB: '#ec4899',
-    rim: '#c4b5fd',
-    ring: '#a78bfa',
-    light: '#a855f7',
+    colorA: '#b9a9ff',
+    colorB: '#fa7658',
+    rim: '#f3e8c9',
+    ring: '#d8f36a',
+    light: '#b9a9ff',
   },
   emerald: {
-    colorA: '#10b981',
-    colorB: '#06b6d4',
-    rim: '#6ee7b7',
-    ring: '#34d399',
-    light: '#10b981',
+    colorA: '#90bd86',
+    colorB: '#d8f36a',
+    rim: '#f3e8c9',
+    ring: '#fa7658',
+    light: '#90bd86',
   },
   solar: {
-    colorA: '#f59e0b',
-    colorB: '#ef4444',
-    rim: '#fde68a',
-    ring: '#fbbf24',
-    light: '#f59e0b',
+    colorA: '#f1ad70',
+    colorB: '#fa7658',
+    rim: '#e7f1b1',
+    ring: '#d8f36a',
+    light: '#f1ad70',
   },
 };
 
@@ -359,7 +359,7 @@ export default function Scene3D(props: Scene3DProps) {
         <KineticCore {...props} />
       </Canvas>
       {/* Vignette & contrast guard so HTML typography stays razor-sharp */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_40%,transparent_0%,rgba(4,6,13,0.45)_52%,rgba(4,6,13,0.88)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_40%,transparent_0%,rgba(20,33,27,0.3)_52%,rgba(20,33,27,0.92)_100%)]" />
     </div>
   );
 }
