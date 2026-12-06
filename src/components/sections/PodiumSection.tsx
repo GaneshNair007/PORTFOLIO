@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { Trophy, Maximize2 } from 'lucide-react';
+import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import { ACHIEVEMENTS, type AchievementEntry } from '../../data/achievements';
 import ImageLightbox from '../ui/ImageLightbox';
 
 export default function PodiumSection() {
   const [preview, setPreview] = useState<{ title: string; subtitle: string; imageUrl: string } | null>(null);
+  const featured = ACHIEVEMENTS[0];
 
   const openProof = (item: AchievementEntry) => {
     if (!item.imageUrl) return;
@@ -15,77 +16,56 @@ export default function PodiumSection() {
     });
   };
 
+  if (!featured) return null;
+
   return (
-    <section id="achievements" className="relative z-10 py-16 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-6">
-          <div>
-            <p className="font-mono-tech text-xs text-[var(--accent)]">THE PODIUM · RACE RECORD</p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[var(--ink)] sm:text-5xl">
-              Verified competition results &amp; selections
-            </h2>
-          </div>
-          <p className="max-w-md text-xs text-[var(--ink-muted)] sm:text-sm">
-            Distinguishes podium placements, ranked selections, special track selections, and workshop participation without inflating counts.
-          </p>
+    <section id="achievements" className="paper-section paper-section--texture relative z-10 py-20 sm:py-28">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="mb-7 border-b border-[var(--rule)] pb-7">
+          <p className="section-kicker">The race record · results, selections &amp; participation</p>
+          <h2 className="section-heading mt-5">A few marks <em>along the way.</em></h2>
         </div>
 
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {ACHIEVEMENTS.map((item) => (
-            <div
-              key={item.id}
-              className="editorial-surface rounded-sm p-5 flex flex-col justify-between gap-4"
-            >
+        <div className="achievement-feature">
+          <button
+            type="button"
+            onClick={() => openProof(featured)}
+            className="achievement-feature__image group block w-full cursor-pointer border-0 p-0 text-left"
+            aria-label={`View certificate photo for ${featured.event}`}
+            data-cursor="VIEW"
+          >
+            <img src={featured.imageUrl} alt="Ganesh Nair holding his IEEE Maharashtra Section award" loading="lazy" />
+            <span className="achievement-feature__caption">IEEE Maharashtra Section · 2026 <Maximize2 className="inline h-3.5 w-3.5" /></span>
+          </button>
+          <div>
+            <span className="achievement-feature__result">Second place</span>
+            <h3 className="achievement-feature__event">{featured.event}</h3>
+            <p className="mt-3 font-mono-tech text-[11px] uppercase tracking-[0.12em] text-[var(--ink-muted)]">{featured.organizer} · {featured.year}</p>
+            <p className="achievement-feature__copy">{featured.detail}</p>
+            <button type="button" onClick={() => openProof(featured)} className="text-link mt-5 cursor-pointer border-0 bg-transparent p-0">
+              Inspect the photograph <ArrowUpRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        </div>
+
+        <div className="achievement-ledger" aria-label="Additional achievements">
+          {ACHIEVEMENTS.slice(1).map((item, index) => (
+            <article className="achievement-row" key={item.id}>
+              <span className="achievement-row__number">{String(index + 2).padStart(2, '0')}</span>
               <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 font-mono-tech text-xs font-semibold text-[var(--accent)]">
-                    <Trophy className="h-3.5 w-3.5" />
-                    <span>{item.result}</span>
-                  </span>
-                  <span className="rounded-sm border border-[var(--border)] bg-[var(--bg)] px-2 py-0.5 font-mono-tech text-[11px] text-[var(--ink-muted)]">
-                    {item.tier} · {item.year}
-                  </span>
-                </div>
-
-                <h3 className="mt-3 font-display text-xl font-bold text-[var(--ink)]">
-                  {item.event}
-                </h3>
-                <p className="mt-0.5 text-xs text-[var(--ink-muted)]">
-                  {item.organizer}
-                  {item.project ? ` · Project: ${item.project}` : ''}
-                </p>
-                <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink)]">{item.detail}</p>
-                {item.certificateId && (
-                  <div className="mt-2 font-mono-tech text-[11px] text-[var(--ink-muted)]">
-                    Certificate ID: {item.certificateId}
-                  </div>
-                )}
+                <h3 className="achievement-row__title">{item.event}</h3>
+                <p className="achievement-row__detail">{item.organizer} · {item.year}{item.project ? ` · ${item.project}` : ''}</p>
               </div>
-
-              {item.imageUrl && (
-                <button
-                  type="button"
-                  onClick={() => openProof(item)}
-                  data-cursor="VIEW"
-                  className="group relative aspect-[16/9] w-full overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--bg)] text-left cursor-pointer"
-                >
-                  <img
-                    src={item.imageUrl}
-                    alt={`${item.event} proof`}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                  <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-sm bg-[var(--bg)]/90 px-2.5 py-1 font-mono-tech text-[11px] text-[var(--ink)] border border-[var(--border)]">
-                    <Maximize2 className="h-3 w-3 text-[var(--accent)]" />
-                    <span>Inspect proof</span>
-                  </span>
+              <p className="achievement-row__result">{item.result}</p>
+              {item.imageUrl ? (
+                <button type="button" onClick={() => openProof(item)} className="achievement-row__proof cursor-pointer border-0 bg-transparent p-0" data-cursor="VIEW">
+                  View proof <ArrowUpRight className="inline h-3 w-3" />
                 </button>
-              )}
-            </div>
+              ) : <span aria-hidden="true" />}
+            </article>
           ))}
         </div>
       </div>
-
       <ImageLightbox item={preview} onClose={() => setPreview(null)} />
     </section>
   );

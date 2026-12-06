@@ -114,6 +114,15 @@ export const ACHIEVEMENTS: AchievementEntry[] = [
     imageUrl: '/images/portrait/ganesh-build-codex.jpg',
   },
   {
+    id: 'bharat-builds-tour-2026',
+    event: 'Bharat Builds Tour — First Commit, Event 01',
+    organizer: 'WeMakeDevs × AWS',
+    year: '20 Sep 2026',
+    result: 'Certificate of Participation',
+    tier: 'Workshop & Community',
+    detail: 'Participated in the first Bharat Builds Tour event.',
+  },
+  {
     id: 'hacktoberfest-2026',
     event: 'Hacktoberfest 2026',
     organizer: 'DEV / DigitalOcean',

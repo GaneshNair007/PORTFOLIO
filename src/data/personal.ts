@@ -6,11 +6,9 @@ export const PERSONAL = {
   degreeWindow: '2025 to 2029 expected (Second Year as of Dec 2026)',
   leadership: 'AIML Coordinator, GDSC SIT student community (2026 to Present)',
   location: 'Pune, India',
-  coordinates: '18.5204° N, 73.8567° E',
   email: 'nairganesh134@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/ganesh-nair-8ab1a5378',
   linkedinLabel: 'Ganesh Nair',
-  linkedinConnectionsSnapshot: '3,056 LinkedIn connections (dated profile snapshot)',
   githubUrl: 'https://github.com/GaneshNair007',
   githubHandle: 'GaneshNair007',
   portfolioRepoUrl: 'https://github.com/GaneshNair007/PPORTFOLIO',
@@ -23,12 +21,8 @@ export const PERSONAL = {
     "Off the keyboard, I coordinate AIML community sessions at GDSC SIT, compete in national and online hackathons, and keep pushing new experiments through the garage."
   ],
   media: {
-    helmetPlaceholderSvg: true,
-    helmetCustomPath: '/images/portrait/helmet.jpg',
-    facePath: '/images/portrait/ganesh-ieee-trophy.jpg',
     codexPhotoPath: '/images/portrait/ganesh-build-codex.jpg',
     ieeePhotoPath: '/images/portrait/ganesh-ieee-trophy.jpg',
-    avatarUrl: 'https://avatars.githubusercontent.com/u/232020027?v=4',
   },
   independentSkills: [
     {

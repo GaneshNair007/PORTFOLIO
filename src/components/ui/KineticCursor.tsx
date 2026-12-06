@@ -58,14 +58,14 @@ export default function KineticCursor({ enabled }: { enabled: boolean }) {
     <div className="pointer-events-none fixed inset-0 z-[90] hidden lg:block" aria-hidden="true">
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-[var(--accent)]"
+        className="fixed top-0 left-0 -ml-0.5 -mt-0.5 h-1 w-1 rounded-full bg-[var(--accent)]"
       />
       <div
         ref={ringRef}
         className={`fixed top-0 left-0 flex items-center justify-center rounded-full border transition-[width,height,margin,background-color,border-color] duration-150 ${
           label
-            ? '-ml-9 -mt-9 h-18 w-18 border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
-            : '-ml-4 -mt-4 h-8 w-8 border-[var(--ink-muted)]/40 bg-transparent'
+            ? '-ml-7 -mt-7 h-14 w-14 border-[var(--accent)] bg-[var(--olive)] text-[var(--paper)]'
+            : '-ml-3 -mt-3 h-6 w-6 border-[var(--ink-muted)]/50 bg-transparent'
         }`}
       >
         {label && (

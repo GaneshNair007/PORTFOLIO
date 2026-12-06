@@ -78,7 +78,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
               <GithubIcon className="h-3.5 w-3.5 text-[var(--accent)]" /> github.com/GaneshNair007
             </a>
             <a href={PERSONAL.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-[var(--ink)]">
-              <LinkedinIcon className="h-3.5 w-3.5 text-[var(--accent)]" /> LinkedIn ({PERSONAL.linkedinConnectionsSnapshot})
+              <LinkedinIcon className="h-3.5 w-3.5 text-[var(--accent)]" /> LinkedIn
             </a>
           </div>
         </header>

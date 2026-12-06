@@ -32,22 +32,22 @@ export default function CertificatesSection() {
   }, []);
 
   return (
-    <section id="certificates" className="relative z-10 py-16 sm:py-24">
+    <section id="certificates" className="paper-section relative z-10 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-6">
           <div>
-            <p className="font-mono-tech text-xs text-[var(--accent)]">CERTIFICATION GARAGE</p>
-            <h2 className="mt-2 font-display text-3xl font-bold text-[var(--ink)] sm:text-5xl">
-              {CERTIFICATIONS.length} LinkedIn-listed credentials
+            <p className="section-kicker">The learning log · selected credentials</p>
+            <h2 className="section-heading mt-5">
+              {CERTIFICATIONS.length} credentials <em>and counting.</em>
             </h2>
           </div>
-          <p className="max-w-md text-xs text-[var(--ink-muted)] sm:text-sm">
+          <p className="max-w-md text-sm leading-relaxed text-[var(--ink-muted)]">
             Course certificates, skill assessments, and completion programs are categorized separately. Verification links appear only where an authentic URL exists.
           </p>
         </div>
 
         {/* Provider Filter Bar */}
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="certificate-filters mt-7 flex flex-wrap gap-2 border-y border-[var(--rule)] py-3">
           {PROVIDERS.map((p) => {
             const active = provider === p;
             return (
@@ -68,11 +68,11 @@ export default function CertificatesSection() {
         </div>
 
         {/* Certificate Cards */}
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="certificate-grid mt-6 grid gap-px sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((cert) => (
             <div
               key={cert.id}
-              className="editorial-surface rounded-sm p-4 flex flex-col justify-between gap-4"
+              className="certificate-entry flex flex-col justify-between gap-4"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px]">
@@ -91,13 +91,13 @@ export default function CertificatesSection() {
                       })
                     }
                     data-cursor="VIEW"
-                    className="group relative mt-3 aspect-[16/10] w-full overflow-hidden rounded-sm border border-[var(--border)] bg-white cursor-pointer"
+                    className="certificate-entry__image group relative mt-3 cursor-pointer border-0 p-0"
                   >
                     <img
                       src={cert.imageUrl}
                       alt={`${cert.title} certificate`}
                       loading="lazy"
-                      className="h-full w-full object-contain p-1 transition-transform duration-300 group-hover:scale-[1.03]"
+                      className="h-full w-full object-contain p-1"
                     />
                     <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-sm bg-black/80 px-2 py-1 font-mono-tech text-[10px] text-white">
                       <Maximize2 className="h-3 w-3" />
@@ -105,7 +105,7 @@ export default function CertificatesSection() {
                     </span>
                   </button>
                 ) : (
-                  <div className="mt-3 flex aspect-[16/10] w-full flex-col items-center justify-center rounded-sm border border-dashed border-[var(--border)] bg-[var(--bg)] p-4 text-center">
+                  <div className="mt-3 flex aspect-[1.45] w-full flex-col items-center justify-center border border-dashed border-[var(--border)] bg-[var(--bg)] p-4 text-center">
                     <ShieldCheck className="h-5 w-5 text-[var(--accent)]" />
                     <span className="mt-2 font-mono-tech text-xs text-[var(--ink)]">
                       Verified Coursera Record
@@ -116,7 +116,7 @@ export default function CertificatesSection() {
                   </div>
                 )}
 
-                <h3 className="mt-3 font-display text-base font-bold text-[var(--ink)]">
+                <h3 className="certificate-entry__title mt-3">
                   {cert.title}
                 </h3>
                 <div className="mt-1 font-mono-tech text-[11px] text-[var(--ink-muted)]">

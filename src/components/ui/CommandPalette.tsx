@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, X, ArrowUpRight, FileText, Box, Sun, Moon } from 'lucide-react';
+import { Search, X, ArrowUpRight, FileText } from 'lucide-react';
 import { PERSONAL } from '../../data/personal';
 import { ALL_REPOSITORIES, type ProjectEntry } from '../../data/projects';
 
@@ -8,10 +8,6 @@ interface CommandPaletteProps {
   onClose: () => void;
   onSelectProject: (p: ProjectEntry) => void;
   onOpenResume: () => void;
-  enable3D: boolean;
-  onToggle3D: () => void;
-  isLightTheme: boolean;
-  onToggleTheme: () => void;
 }
 
 interface CommandItem {
@@ -27,10 +23,6 @@ export default function CommandPalette({
   onClose,
   onSelectProject,
   onOpenResume,
-  enable3D,
-  onToggle3D,
-  isLightTheme,
-  onToggleTheme,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -56,26 +48,6 @@ export default function CommandPalette({
         action: () => {
           onClose();
           onOpenResume();
-        },
-      },
-      {
-        id: 'action-theme',
-        group: 'Actions',
-        label: isLightTheme ? 'Switch to dark theme' : 'Switch to light theme',
-        meta: 'Theme',
-        action: () => {
-          onToggleTheme();
-          onClose();
-        },
-      },
-      {
-        id: 'action-3d',
-        group: 'Actions',
-        label: enable3D ? 'Switch to 2D view' : 'Enable 3D F1 circuit',
-        meta: 'Renderer',
-        action: () => {
-          onToggle3D();
-          onClose();
         },
       },
       {
@@ -122,12 +94,8 @@ export default function CommandPalette({
     );
   }, [
     query,
-    isLightTheme,
-    enable3D,
     onClose,
     onOpenResume,
-    onToggleTheme,
-    onToggle3D,
     onSelectProject,
   ]);
 
@@ -177,7 +145,7 @@ export default function CommandPalette({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to a project, open resume, or toggle 2D view..."
+            placeholder="Find a project or open a link..."
             aria-label="Filter commands and repositories"
             className="w-full bg-transparent text-sm text-[var(--ink)] placeholder-[var(--ink-muted)] outline-none"
           />
@@ -213,13 +181,6 @@ export default function CommandPalette({
                 >
                   <span className="flex items-center gap-2.5 truncate">
                     {item.id === 'action-resume' && <FileText className="h-3.5 w-3.5 shrink-0" />}
-                    {item.id === 'action-theme' &&
-                      (isLightTheme ? (
-                        <Moon className="h-3.5 w-3.5 shrink-0" />
-                      ) : (
-                        <Sun className="h-3.5 w-3.5 shrink-0" />
-                      ))}
-                    {item.id === 'action-3d' && <Box className="h-3.5 w-3.5 shrink-0" />}
                     {(item.id === 'action-github' || item.id === 'action-linkedin') && (
                       <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                     )}
