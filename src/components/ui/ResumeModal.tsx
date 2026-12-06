@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import { X, Printer, Mail, MapPin } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
-import { ENGINEERING_FOCUS, GSOC_TARGETS, PROFILE, PROJECTS, TECH_STACK } from '../../data/portfolioData';
+import { PERSONAL } from '../../data/personal';
+import { CIRCUIT_CHECKPOINTS, GARAGE_PROJECTS } from '../../data/projects';
+import { ACHIEVEMENTS } from '../../data/achievements';
+import { CERTIFICATIONS } from '../../data/certifications';
 
 interface ResumeModalProps {
   open: boolean;
@@ -20,8 +23,6 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
 
   if (!open) return null;
 
-  const flagshipSix = PROJECTS.slice(0, 6);
-
   return (
     <div
       role="dialog"
@@ -31,12 +32,12 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
       onClick={onClose}
     >
       <div
-        className="editorial-surface relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-lg p-6 text-[var(--ink)] shadow-2xl sm:p-10"
+        className="editorial-surface relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-sm p-6 text-[var(--ink)] shadow-2xl sm:p-10"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="no-print mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
           <span className="font-mono-tech text-xs text-[var(--accent)]">
-            Curriculum Vitae
+            ATS Resume &amp; Verified Record
           </span>
           <div className="flex items-center gap-2">
             <button
@@ -45,7 +46,7 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
               className="inline-flex min-h-[36px] items-center gap-2 rounded-sm bg-[var(--accent)] px-3.5 py-1.5 text-xs font-semibold text-[var(--accent-ink)] cursor-pointer"
             >
               <Printer className="h-3.5 w-3.5" />
-              <span>Save PDF</span>
+              <span>Save / Print PDF</span>
             </button>
             <button
               type="button"
@@ -60,55 +61,60 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
 
         <header className="border-b border-[var(--border)] pb-6">
           <h2 id="resume-modal-title" className="font-display text-3xl font-bold text-[var(--ink)]">
-            {PROFILE.name}
+            {PERSONAL.name}
           </h2>
-          <p className="mt-1 text-base font-medium text-[var(--accent)]">{PROFILE.role}</p>
-          <p className="mt-1 text-sm text-[var(--ink-muted)]">{PROFILE.education}</p>
+          <p className="mt-1 text-base font-medium text-[var(--accent)]">{PERSONAL.subRole}</p>
+          <p className="mt-1 text-sm text-[var(--ink-muted)]">
+            {PERSONAL.institution} · {PERSONAL.degreeWindow} · {PERSONAL.leadership}
+          </p>
           <div className="mt-4 flex flex-wrap gap-4 text-xs text-[var(--ink-muted)]">
             <span className="inline-flex items-center gap-1.5">
-              <MapPin className="h-3.5 w-3.5 text-[var(--accent)]" /> {PROFILE.location}
+              <MapPin className="h-3.5 w-3.5 text-[var(--accent)]" /> {PERSONAL.location}
             </span>
-            <a href={`mailto:${PROFILE.email}`} className="inline-flex items-center gap-1.5 hover:text-[var(--ink)]">
-              <Mail className="h-3.5 w-3.5 text-[var(--accent)]" /> {PROFILE.email}
+            <a href={`mailto:${PERSONAL.email}`} className="inline-flex items-center gap-1.5 hover:text-[var(--ink)]">
+              <Mail className="h-3.5 w-3.5 text-[var(--accent)]" /> {PERSONAL.email}
             </a>
-            <a href={PROFILE.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-[var(--ink)]">
+            <a href={PERSONAL.githubUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-[var(--ink)]">
               <GithubIcon className="h-3.5 w-3.5 text-[var(--accent)]" /> github.com/GaneshNair007
             </a>
-            <a href={PROFILE.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-[var(--ink)]">
-              <LinkedinIcon className="h-3.5 w-3.5 text-[var(--accent)]" /> LinkedIn
+            <a href={PERSONAL.linkedinUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-[var(--ink)]">
+              <LinkedinIcon className="h-3.5 w-3.5 text-[var(--accent)]" /> LinkedIn ({PERSONAL.linkedinConnectionsSnapshot})
             </a>
           </div>
         </header>
 
         <section className="mt-6">
-          <h3 className="font-mono-tech text-xs text-[var(--ink-muted)]">Summary</h3>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">{PROFILE.intro}</p>
-        </section>
-
-        <section className="mt-6">
-          <h3 className="font-mono-tech text-xs text-[var(--ink-muted)]">Technical Stack</h3>
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
-            {TECH_STACK.map((row) => (
-              <div key={row.group} className="rounded-sm border border-[var(--border)] bg-[var(--bg)] p-3">
-                <div className="text-xs font-semibold text-[var(--ink)]">{row.group}</div>
-                <div className="mt-1 text-xs text-[var(--ink-muted)]">{row.items.join(' · ')}</div>
+          <h3 className="font-mono-tech text-xs text-[var(--ink-muted)]">Independent Skills Foundation</h3>
+          <div className="mt-3 grid gap-3 sm:grid-cols-3">
+            {PERSONAL.independentSkills.map((grp) => (
+              <div key={grp.group} className="rounded-sm border border-[var(--border)] bg-[var(--bg)] p-3">
+                <div className="text-xs font-semibold text-[var(--ink)]">{grp.group}</div>
+                <div className="mt-1.5 space-y-1 text-xs text-[var(--ink-muted)]">
+                  {grp.items.map((it) => (
+                    <div key={it.name}>
+                      {it.name} ({it.level})
+                    </div>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
+          <p className="mt-2 text-xs text-[var(--ink-muted)]">{PERSONAL.aiAssistedWorkflowNote}</p>
         </section>
 
         <section className="mt-6">
-          <h3 className="font-mono-tech text-xs text-[var(--ink-muted)]">Selected Projects</h3>
-          <div className="mt-3 space-y-3">
-            {flagshipSix.map((p) => (
+          <h3 className="font-mono-tech text-xs text-[var(--ink-muted)]">Featured Projects</h3>
+          <div className="mt-3 space-y-2.5">
+            {CIRCUIT_CHECKPOINTS.map((p) => (
               <div key={p.id} className="rounded-sm border border-[var(--border)] bg-[var(--bg)] p-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="font-semibold text-[var(--ink)]">
-                    {p.title} <span className="text-xs font-normal text-[var(--ink-muted)]">({p.subtitle})</span>
+                    {p.title} <span className="text-xs font-normal text-[var(--ink-muted)]">({p.status})</span>
                   </div>
-                  <span className="font-mono-tech text-[11px] text-[var(--accent)]">{p.metricBadge}</span>
+                  <span className="font-mono-tech text-[11px] text-[var(--accent)]">{p.stack.slice(0, 4).join(' · ')}</span>
                 </div>
-                <p className="mt-1.5 text-xs text-[var(--ink-muted)]">{p.description}</p>
+                <p className="mt-1 text-xs text-[var(--ink-muted)]">{p.description}</p>
+                <p className="mt-1 text-[11px] text-[var(--ink-muted)]">{p.evidenceNote}</p>
               </div>
             ))}
           </div>
@@ -116,23 +122,26 @@ export default function ResumeModal({ open, onClose }: ResumeModalProps) {
 
         <section className="mt-6 grid gap-4 sm:grid-cols-2">
           <div>
-            <h3 className="font-mono-tech text-xs text-[var(--ink-muted)]">Engineering Focus</h3>
+            <h3 className="font-mono-tech text-xs text-[var(--ink-muted)]">Competitive Achievements</h3>
             <ul className="mt-2 space-y-1.5 text-xs text-[var(--ink-muted)]">
-              {ENGINEERING_FOCUS.map((ep) => (
-                <li key={ep.code}>
-                  <strong className="text-[var(--ink)]">{ep.title}:</strong> {ep.tools}
+              {ACHIEVEMENTS.slice(0, 6).map((a) => (
+                <li key={a.id}>
+                  <strong className="text-[var(--ink)]">{a.event}:</strong> {a.result}
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h3 className="font-mono-tech text-xs text-[var(--ink-muted)]">Open Source Targets (GSoC 2027)</h3>
+            <h3 className="font-mono-tech text-xs text-[var(--ink-muted)]">In Development &amp; Credentials</h3>
             <ul className="mt-2 space-y-1.5 text-xs text-[var(--ink-muted)]">
-              {GSOC_TARGETS.map((t) => (
-                <li key={t.org}>
-                  <strong className="text-[var(--ink)]">{t.org}:</strong> {t.focus}
+              {GARAGE_PROJECTS.map((g) => (
+                <li key={g.id}>
+                  <strong className="text-[var(--ink)]">{g.title}:</strong> {g.status}
                 </li>
               ))}
+              <li>
+                <strong className="text-[var(--ink)]">Verified Certificates:</strong> {CERTIFICATIONS.length} LinkedIn-listed credentials across IBM, Infosys, Microsoft, McKinsey, HackerRank, Simplilearn, Be10x.
+              </li>
             </ul>
           </div>
         </section>

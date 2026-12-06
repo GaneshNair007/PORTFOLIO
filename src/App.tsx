@@ -4,19 +4,19 @@ import Navbar from './components/ui/Navbar';
 import KineticCursor from './components/ui/KineticCursor';
 import CommandPalette from './components/ui/CommandPalette';
 import HeroFallback2D from './components/three/HeroFallback2D';
-import HeroSection from './components/sections/HeroSection';
-import AboutSection from './components/sections/AboutSection';
-import FeaturedProjects from './components/sections/FeaturedProjects';
-import ArchiveSection from './components/sections/ArchiveSection';
-import GsocAndContact from './components/sections/GsocAndContact';
+import StartingGridHero from './components/sections/StartingGridHero';
+import CircuitCheckpoints from './components/sections/CircuitCheckpoints';
+import GarageSection from './components/sections/GarageSection';
+import PodiumSection from './components/sections/PodiumSection';
+import CertificatesSection from './components/sections/CertificatesSection';
+import SkillsAndArchive from './components/sections/SkillsAndArchive';
+import HelmetRevealSection from './components/sections/HelmetRevealSection';
+import FinishLineSection from './components/sections/FinishLineSection';
 import ProjectModal from './components/ui/ProjectModal';
 import ResumeModal from './components/ui/ResumeModal';
-import type { SculptureMode } from './components/three/Scene3D';
-import type { ProjectEntry } from './data/portfolioData';
+import type { ProjectEntry } from './data/projects';
 
-const Scene3D = lazy(() => import('./components/three/Scene3D'));
-
-const SCULPTURE_MODES: SculptureMode[] = ['ferrofluid', 'wireframe', 'monolith'];
+const F1CircuitScene = lazy(() => import('./components/experience/F1CircuitScene'));
 
 export default function App() {
   const [enable3D, setEnable3D] = useState<boolean>(() => {
@@ -27,9 +27,9 @@ export default function App() {
   });
 
   const [isLightTheme, setIsLightTheme] = useState(false);
-  const [sculptureMode, setSculptureMode] = useState<SculptureMode>('ferrofluid');
   const [calmMode, setCalmMode] = useState(false);
   const [activeAccentHex, setActiveAccentHex] = useState('#ff4d29');
+  const [scrollPct, setScrollPct] = useState(0);
   const [selectedProject, setSelectedProject] = useState<ProjectEntry | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
@@ -75,7 +75,9 @@ export default function App() {
         document.documentElement.scrollHeight - window.innerHeight,
         1
       );
-      scrollProgressRef.current = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+      const pct = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+      scrollProgressRef.current = pct;
+      setScrollPct(pct);
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -95,23 +97,18 @@ export default function App() {
     };
   }, []);
 
-  const cycleSculpture = () => {
-    setSculptureMode((prev) => SCULPTURE_MODES[(SCULPTURE_MODES.indexOf(prev) + 1) % SCULPTURE_MODES.length]);
-  };
-
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       <KineticCursor enabled={enable3D && !calmMode} />
 
       {enable3D ? (
         <Suspense fallback={<HeroFallback2D />}>
-          <Scene3D
+          <F1CircuitScene
             scrollProgressRef={scrollProgressRef}
             pointerRef={pointerRef}
-            sculptureMode={sculptureMode}
             isLightTheme={isLightTheme}
             calmMode={calmMode}
-            activeAccentHex={isLightTheme && activeAccentHex === '#ff4d29' ? '#d93817' : activeAccentHex}
+            activeAccentHex={activeAccentHex}
           />
         </Suspense>
       ) : (
@@ -125,29 +122,32 @@ export default function App() {
         onToggleTheme={() => setIsLightTheme((t) => !t)}
         onOpenCommand={() => setCommandOpen(true)}
         onOpenResume={() => setResumeOpen(true)}
+        scrollPct={scrollPct}
       />
 
       <main className="relative z-10">
-        <HeroSection onOpenCommand={() => setCommandOpen(true)} />
-        <FeaturedProjects
-          onSelectProject={setSelectedProject}
-          onHoverAccent={setActiveAccentHex}
+        <StartingGridHero
+          enable3D={enable3D}
+          onToggle3D={() => setEnable3D((v) => !v)}
+          onOpenCommand={() => setCommandOpen(true)}
         />
-        <AboutSection />
-        <ArchiveSection onSelectProject={setSelectedProject} />
-        <GsocAndContact />
+        <CircuitCheckpoints
+          onSelectProject={setSelectedProject}
+          onActiveAccent={setActiveAccentHex}
+        />
+        <GarageSection />
+        <PodiumSection />
+        <CertificatesSection />
+        <SkillsAndArchive onSelectProject={setSelectedProject} />
+        <HelmetRevealSection />
+        <FinishLineSection onOpenResume={() => setResumeOpen(true)} />
       </main>
 
-      {/* Compact single-corner WebGL sculpture controls */}
       {enable3D && (
         <div className="no-print fixed right-5 bottom-5 z-40 hidden md:flex items-center border border-[var(--border)] bg-[var(--surface)]/95 rounded-sm divide-x divide-[var(--border)]">
-          <button
-            type="button"
-            onClick={cycleSculpture}
-            className="px-3 py-1.5 font-mono-tech text-[11px] text-[var(--ink)] hover:text-[var(--accent)] capitalize cursor-pointer"
-          >
-            {sculptureMode}
-          </button>
+          <span className="px-3 py-1.5 font-mono-tech text-[11px] text-[var(--ink)]">
+            F1 Lap {Math.min(Math.round((scrollPct / 0.56) * 100), 100)}%
+          </span>
           <button
             type="button"
             onClick={() => setCalmMode((c) => !c)}
@@ -167,8 +167,6 @@ export default function App() {
         onToggle3D={() => setEnable3D((v) => !v)}
         isLightTheme={isLightTheme}
         onToggleTheme={() => setIsLightTheme((t) => !t)}
-        sculptureMode={sculptureMode}
-        onCycleSculpture={cycleSculpture}
       />
 
       <ProjectModal

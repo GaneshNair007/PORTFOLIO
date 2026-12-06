@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, X, ArrowUpRight, FileText, Box, Sun, Moon } from 'lucide-react';
-import { PROFILE, PROJECTS, type ProjectEntry } from '../../data/portfolioData';
-import type { SculptureMode } from '../three/Scene3D';
+import { PERSONAL } from '../../data/personal';
+import { ALL_REPOSITORIES, type ProjectEntry } from '../../data/projects';
 
 interface CommandPaletteProps {
   open: boolean;
@@ -12,8 +12,6 @@ interface CommandPaletteProps {
   onToggle3D: () => void;
   isLightTheme: boolean;
   onToggleTheme: () => void;
-  sculptureMode: SculptureMode;
-  onCycleSculpture: () => void;
 }
 
 interface CommandItem {
@@ -33,8 +31,6 @@ export default function CommandPalette({
   onToggle3D,
   isLightTheme,
   onToggleTheme,
-  sculptureMode,
-  onCycleSculpture,
 }: CommandPaletteProps) {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
@@ -65,7 +61,7 @@ export default function CommandPalette({
       {
         id: 'action-theme',
         group: 'Actions',
-        label: isLightTheme ? 'Switch to Obsidian dark theme' : 'Switch to Editorial paper theme',
+        label: isLightTheme ? 'Switch to dark theme' : 'Switch to light theme',
         meta: 'Theme',
         action: () => {
           onToggleTheme();
@@ -75,7 +71,7 @@ export default function CommandPalette({
       {
         id: 'action-3d',
         group: 'Actions',
-        label: enable3D ? 'Switch to 2D layout' : 'Enable 3D WebGL sculpture',
+        label: enable3D ? 'Switch to 2D view' : 'Enable 3D F1 circuit',
         meta: 'Renderer',
         action: () => {
           onToggle3D();
@@ -83,30 +79,30 @@ export default function CommandPalette({
         },
       },
       {
-        id: 'action-sculpture',
-        group: 'Actions',
-        label: `Cycle 3D sculpture mode (current: ${sculptureMode})`,
-        meta: 'WebGL',
+        id: 'action-linkedin',
+        group: 'Links',
+        label: 'Open LinkedIn (Ganesh Nair)',
+        meta: 'External',
         action: () => {
-          onCycleSculpture();
+          window.open(PERSONAL.linkedinUrl, '_blank', 'noopener,noreferrer');
           onClose();
         },
       },
       {
         id: 'action-github',
         group: 'Links',
-        label: 'Open GitHub profile (GaneshNair007)',
+        label: 'Open GitHub (GaneshNair007)',
         meta: 'External',
         action: () => {
-          window.open(PROFILE.github, '_blank', 'noopener,noreferrer');
+          window.open(PERSONAL.githubUrl, '_blank', 'noopener,noreferrer');
           onClose();
         },
       },
     ];
 
-    const projectItems: CommandItem[] = PROJECTS.map((p) => ({
+    const projectItems: CommandItem[] = ALL_REPOSITORIES.map((p) => ({
       id: `proj-${p.id}`,
-      group: 'Repositories',
+      group: 'Projects',
       label: p.title,
       meta: p.liveUrl ? `${p.language} · Live` : p.language,
       action: () => {
@@ -128,12 +124,10 @@ export default function CommandPalette({
     query,
     isLightTheme,
     enable3D,
-    sculptureMode,
     onClose,
     onOpenResume,
     onToggleTheme,
     onToggle3D,
-    onCycleSculpture,
     onSelectProject,
   ]);
 
@@ -173,7 +167,7 @@ export default function CommandPalette({
       onClick={onClose}
     >
       <div
-        className="floating-overlay w-full max-w-xl overflow-hidden rounded-lg shadow-2xl"
+        className="floating-overlay w-full max-w-xl overflow-hidden rounded-sm shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3">
@@ -183,7 +177,7 @@ export default function CommandPalette({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Jump to a project, open resume, or toggle theme..."
+            placeholder="Jump to a project, open resume, or toggle 2D view..."
             aria-label="Filter commands and repositories"
             className="w-full bg-transparent text-sm text-[var(--ink)] placeholder-[var(--ink-muted)] outline-none"
           />
@@ -200,7 +194,7 @@ export default function CommandPalette({
         <div className="max-h-[55vh] overflow-y-auto p-2">
           {items.length === 0 ? (
             <div className="px-4 py-8 text-center text-xs text-[var(--ink-muted)]">
-              No matching command or repository for "{query}".
+              No matching command or project for "{query}".
             </div>
           ) : (
             items.map((item, idx) => {
@@ -225,10 +219,10 @@ export default function CommandPalette({
                       ) : (
                         <Sun className="h-3.5 w-3.5 shrink-0" />
                       ))}
-                    {(item.id === 'action-3d' || item.id === 'action-sculpture') && (
-                      <Box className="h-3.5 w-3.5 shrink-0" />
+                    {item.id === 'action-3d' && <Box className="h-3.5 w-3.5 shrink-0" />}
+                    {(item.id === 'action-github' || item.id === 'action-linkedin') && (
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
                     )}
-                    {item.id === 'action-github' && <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />}
                     <span className="truncate font-medium">{item.label}</span>
                   </span>
                   <span
