@@ -1,8 +1,8 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
-import { Palette, Sparkles, Pause, Play, Eye } from 'lucide-react';
 import Navbar from './components/ui/Navbar';
 import KineticCursor from './components/ui/KineticCursor';
+import CommandPalette from './components/ui/CommandPalette';
 import HeroFallback2D from './components/three/HeroFallback2D';
 import HeroSection from './components/sections/HeroSection';
 import AboutSection from './components/sections/AboutSection';
@@ -11,12 +11,12 @@ import ArchiveSection from './components/sections/ArchiveSection';
 import GsocAndContact from './components/sections/GsocAndContact';
 import ProjectModal from './components/ui/ProjectModal';
 import ResumeModal from './components/ui/ResumeModal';
-import type { ShaderTheme } from './components/three/Scene3D';
+import type { SculptureMode } from './components/three/Scene3D';
 import type { ProjectEntry } from './data/portfolioData';
 
 const Scene3D = lazy(() => import('./components/three/Scene3D'));
 
-const THEMES: ShaderTheme[] = ['cyber', 'quantum', 'emerald', 'solar'];
+const SCULPTURE_MODES: SculptureMode[] = ['ferrofluid', 'wireframe', 'monolith'];
 
 export default function App() {
   const [enable3D, setEnable3D] = useState<boolean>(() => {
@@ -26,14 +26,31 @@ export default function App() {
     return isDesktop && !reduced;
   });
 
-  const [theme, setTheme] = useState<ShaderTheme>('cyber');
-  const [wireframe, setWireframe] = useState(false);
+  const [isLightTheme, setIsLightTheme] = useState(false);
+  const [sculptureMode, setSculptureMode] = useState<SculptureMode>('ferrofluid');
   const [calmMode, setCalmMode] = useState(false);
+  const [activeAccentHex, setActiveAccentHex] = useState('#ff4d29');
   const [selectedProject, setSelectedProject] = useState<ProjectEntry | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [commandOpen, setCommandOpen] = useState(false);
 
   const scrollProgressRef = useRef(0);
   const pointerRef = useRef({ x: 0, y: 0 });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', isLightTheme ? 'paper' : 'obsidian');
+  }, [isLightTheme]);
+
+  useEffect(() => {
+    const onGlobalKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setCommandOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onGlobalKey);
+    return () => window.removeEventListener('keydown', onGlobalKey);
+  }, []);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,7 +59,7 @@ export default function App() {
 
     if (!prefersReduced) {
       lenis = new Lenis({
-        duration: 1.15,
+        duration: 1.05,
         smoothWheel: true,
       });
 
@@ -78,12 +95,12 @@ export default function App() {
     };
   }, []);
 
-  const cycleTheme = () => {
-    setTheme((prev) => THEMES[(THEMES.indexOf(prev) + 1) % THEMES.length]);
+  const cycleSculpture = () => {
+    setSculptureMode((prev) => SCULPTURE_MODES[(SCULPTURE_MODES.indexOf(prev) + 1) % SCULPTURE_MODES.length]);
   };
 
   return (
-    <div className="relative min-h-screen bg-[#04060d] text-slate-100">
+    <div className="relative min-h-screen bg-[var(--bg)] text-[var(--ink)]">
       <KineticCursor enabled={enable3D && !calmMode} />
 
       {enable3D ? (
@@ -91,9 +108,10 @@ export default function App() {
           <Scene3D
             scrollProgressRef={scrollProgressRef}
             pointerRef={pointerRef}
-            theme={theme}
-            wireframe={wireframe}
+            sculptureMode={sculptureMode}
+            isLightTheme={isLightTheme}
             calmMode={calmMode}
+            activeAccentHex={isLightTheme && activeAccentHex === '#ff4d29' ? '#d93817' : activeAccentHex}
           />
         </Suspense>
       ) : (
@@ -103,64 +121,55 @@ export default function App() {
       <Navbar
         enable3D={enable3D}
         onToggle3D={() => setEnable3D((v) => !v)}
+        isLightTheme={isLightTheme}
+        onToggleTheme={() => setIsLightTheme((t) => !t)}
+        onOpenCommand={() => setCommandOpen(true)}
         onOpenResume={() => setResumeOpen(true)}
       />
 
       <main className="relative z-10">
-        <HeroSection onOpenResume={() => setResumeOpen(true)} />
+        <HeroSection onOpenCommand={() => setCommandOpen(true)} />
+        <FeaturedProjects
+          onSelectProject={setSelectedProject}
+          onHoverAccent={setActiveAccentHex}
+        />
         <AboutSection />
-        <FeaturedProjects onSelectProject={setSelectedProject} />
         <ArchiveSection onSelectProject={setSelectedProject} />
         <GsocAndContact />
       </main>
 
-      {/* Interactive 3D HUD Dock */}
+      {/* Compact single-corner WebGL sculpture controls */}
       {enable3D && (
-        <div className="no-print fixed right-5 bottom-5 z-40 hidden md:flex items-center gap-1.5 rounded-2xl border border-slate-700/70 bg-slate-950/80 p-1.5 backdrop-blur-xl shadow-2xl">
+        <div className="no-print fixed right-5 bottom-5 z-40 hidden md:flex items-center border border-[var(--border)] bg-[var(--surface)]/95 rounded-sm divide-x divide-[var(--border)]">
           <button
             type="button"
-            onClick={cycleTheme}
-            title="Cycle 3D shader palette"
-            className="inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono-tech text-[11px] text-slate-200 hover:bg-white/10 hover:text-cyan-300 cursor-pointer"
+            onClick={cycleSculpture}
+            className="px-3 py-1.5 font-mono-tech text-[11px] text-[var(--ink)] hover:text-[var(--accent)] capitalize cursor-pointer"
           >
-            <Palette className="h-3.5 w-3.5 text-cyan-400" />
-            <span className="capitalize">{theme}</span>
+            {sculptureMode}
           </button>
-
-          <button
-            type="button"
-            onClick={() => setWireframe((w) => !w)}
-            title="Toggle X-Ray wireframe shader"
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono-tech text-[11px] cursor-pointer ${
-              wireframe
-                ? 'bg-cyan-400/20 text-cyan-200'
-                : 'text-slate-300 hover:bg-white/10'
-            }`}
-          >
-            <Eye className="h-3.5 w-3.5" />
-            <span>X-Ray</span>
-          </button>
-
           <button
             type="button"
             onClick={() => setCalmMode((c) => !c)}
-            title="Toggle calm motion"
-            className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 font-mono-tech text-[11px] cursor-pointer ${
-              calmMode
-                ? 'bg-violet-400/20 text-violet-200'
-                : 'text-slate-300 hover:bg-white/10'
-            }`}
+            className="px-3 py-1.5 font-mono-tech text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
           >
-            {calmMode ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
-            <span>{calmMode ? 'Resume' : 'Calm'}</span>
+            {calmMode ? 'Resume' : 'Calm'}
           </button>
-
-          <span className="hidden xl:inline-flex items-center gap-1 px-2 font-mono-tech text-[10px] text-slate-500">
-            <Sparkles className="h-3 w-3 text-cyan-400" />
-            WebGL
-          </span>
         </div>
       )}
+
+      <CommandPalette
+        open={commandOpen}
+        onClose={() => setCommandOpen(false)}
+        onSelectProject={setSelectedProject}
+        onOpenResume={() => setResumeOpen(true)}
+        enable3D={enable3D}
+        onToggle3D={() => setEnable3D((v) => !v)}
+        isLightTheme={isLightTheme}
+        onToggleTheme={() => setIsLightTheme((t) => !t)}
+        sculptureMode={sculptureMode}
+        onCycleSculpture={cycleSculpture}
+      />
 
       <ProjectModal
         project={selectedProject}

@@ -1,176 +1,190 @@
 import { useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { Float, Sparkles } from '@react-three/drei';
 import * as THREE from 'three';
 
-export type ShaderTheme = 'cyber' | 'quantum' | 'emerald' | 'solar';
+export type SculptureMode = 'ferrofluid' | 'wireframe' | 'monolith';
 
 interface Scene3DProps {
   scrollProgressRef: React.MutableRefObject<number>;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
-  theme: ShaderTheme;
-  wireframe: boolean;
+  sculptureMode: SculptureMode;
+  isLightTheme: boolean;
   calmMode: boolean;
+  activeAccentHex: string;
 }
 
-const THEME_PALETTES: Record<
-  ShaderTheme,
-  { colorA: string; colorB: string; rim: string; ring: string; light: string }
-> = {
-  cyber: {
-    colorA: '#0ea5e9',
-    colorB: '#8b5cf6',
-    rim: '#67e8f9',
-    ring: '#38bdf8',
-    light: '#38bdf8',
-  },
-  quantum: {
-    colorA: '#7c3aed',
-    colorB: '#ec4899',
-    rim: '#c4b5fd',
-    ring: '#a78bfa',
-    light: '#a855f7',
-  },
-  emerald: {
-    colorA: '#10b981',
-    colorB: '#06b6d4',
-    rim: '#6ee7b7',
-    ring: '#34d399',
-    light: '#10b981',
-  },
-  solar: {
-    colorA: '#f59e0b',
-    colorB: '#ef4444',
-    rim: '#fde68a',
-    ring: '#fbbf24',
-    light: '#f59e0b',
-  },
-};
-
-const VERTEX_SHADER = /* glsl */ `
+const FERRO_VERTEX = /* glsl */ `
   uniform float uTime;
   uniform float uScroll;
   uniform vec2 uMouse;
-  uniform float uIntensity;
+  uniform float uEnergy;
 
   varying vec3 vNormal;
-  varying vec3 vPosition;
-  varying vec3 vViewPosition;
-  varying float vDisplacement;
+  varying vec3 vWorldPos;
+  varying vec3 vViewDir;
+  varying float vRidge;
 
-  float hash(vec3 p) {
-    p = fract(p * 0.3183099 + 0.1);
-    p *= 17.0;
-    return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
+  vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+  vec4 mod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+  vec4 permute(vec4 x) { return mod289(((x * 34.0) + 1.0) * x); }
+  vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+  float snoise(vec3 v) {
+    const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+    const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+    vec3 i  = floor(v + dot(v, C.yyy));
+    vec3 x0 = v - i + dot(i, C.xxx);
+    vec3 g = step(x0.yzx, x0.xyz);
+    vec3 l = 1.0 - g;
+    vec3 i1 = min(g.xyz, l.zxy);
+    vec3 i2 = max(g.xyz, l.zxy);
+    vec3 x1 = x0 - i1 + C.xxx;
+    vec3 x2 = x0 - i2 + C.yyy;
+    vec3 x3 = x0 - D.yyy;
+    i = mod289(i);
+    vec4 p = permute(permute(permute(
+              i.z + vec4(0.0, i1.z, i2.z, 1.0))
+            + i.y + vec4(0.0, i1.y, i2.y, 1.0))
+            + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+    float n_ = 0.142857142857;
+    vec3 ns = n_ * D.wyz - D.xzx;
+    vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+    vec4 x_ = floor(j * ns.z);
+    vec4 y_ = floor(j - 7.0 * x_);
+    vec4 x = x_ * ns.x + ns.yyyy;
+    vec4 y = y_ * ns.x + ns.yyyy;
+    vec4 h = 1.0 - abs(x) - abs(y);
+    vec4 b0 = vec4(x.xy, y.xy);
+    vec4 b1 = vec4(x.zw, y.zw);
+    vec4 s0 = floor(b0) * 2.0 + 1.0;
+    vec4 s1 = floor(b1) * 2.0 + 1.0;
+    vec4 sh = -step(h, vec4(0.0));
+    vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+    vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+    vec3 p0 = vec3(a0.xy, h.x);
+    vec3 p1 = vec3(a0.zw, h.y);
+    vec3 p2 = vec3(a1.xy, h.z);
+    vec3 p3 = vec3(a1.zw, h.w);
+    vec4 norm = taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+    p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+    vec4 m = max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+    m = m * m;
+    return 42.0 * dot(m * m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
   }
 
-  float noise(vec3 x) {
-    vec3 i = floor(x);
-    vec3 f = fract(x);
-    f = f * f * (3.0 - 2.0 * f);
-    return mix(
-      mix(mix(hash(i + vec3(0,0,0)), hash(i + vec3(1,0,0)), f.x),
-          mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
-      mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x),
-          mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y),
-      f.z
-    );
+  float fbm(vec3 p) {
+    float n1 = snoise(p * 1.35 + vec3(uTime * 0.25, -uTime * 0.18, uScroll * 2.2));
+    float n2 = snoise(p * 2.7 - vec3(uTime * 0.35, uMouse.x * 0.8, uMouse.y * 0.8)) * 0.45;
+    return n1 + n2;
   }
 
   void main() {
-    vec3 pos = position;
-    float wave = sin(pos.x * 2.4 + uTime * 1.4) * cos(pos.y * 2.2 - uTime * 1.1) * 0.14;
-    float n = noise(pos * 1.65 + vec3(uTime * 0.35 + uScroll * 2.0));
-    float pointerPull = (uMouse.x * pos.x + uMouse.y * pos.y) * 0.08;
-    float disp = (wave + (n - 0.5) * 0.28 + pointerPull) * uIntensity;
+    float disp = fbm(position) * 0.28 * uEnergy;
+    float pointerFocus = dot(normalize(position.xy + vec2(0.0001)), normalize(uMouse + vec2(0.0001)));
+    disp += max(pointerFocus, 0.0) * 0.09 * length(uMouse) * uEnergy;
 
-    vec3 displaced = pos + normal * disp;
-    vDisplacement = disp;
-    vNormal = normalize(normalMatrix * normal);
+    vec3 displaced = position + normal * disp;
 
-    vec4 mvPosition = modelViewMatrix * vec4(displaced, 1.0);
-    vViewPosition = -mvPosition.xyz;
-    vPosition = displaced;
-    gl_Position = projectionMatrix * mvPosition;
+    // Approximate perturbed normal via finite difference for crisp liquid-metal specular
+    float eps = 0.02;
+    vec3 tangent = normalize(cross(normal, abs(normal.y) < 0.9 ? vec3(0.0, 1.0, 0.0) : vec3(1.0, 0.0, 0.0)));
+    vec3 bitangent = normalize(cross(normal, tangent));
+    float dT = fbm(position + tangent * eps) * 0.28 * uEnergy;
+    float dB = fbm(position + bitangent * eps) * 0.28 * uEnergy;
+    vec3 perturbedNormal = normalize(normal - tangent * ((dT - disp) / eps) - bitangent * ((dB - disp) / eps));
+
+    vRidge = clamp(disp * 2.4 + 0.45, 0.0, 1.0);
+    vNormal = normalize(normalMatrix * perturbedNormal);
+
+    vec4 worldPosition = modelMatrix * vec4(displaced, 1.0);
+    vWorldPos = worldPosition.xyz;
+    vec4 mvPos = viewMatrix * worldPosition;
+    vViewDir = normalize(-mvPos.xyz);
+
+    gl_Position = projectionMatrix * mvPos;
   }
 `;
 
-const FRAGMENT_SHADER = /* glsl */ `
-  uniform float uTime;
-  uniform float uScroll;
-  uniform vec3 uColorA;
-  uniform vec3 uColorB;
-  uniform vec3 uRimColor;
+const FERRO_FRAGMENT = /* glsl */ `
+  uniform vec3 uBaseColor;
+  uniform vec3 uHighlightColor;
+  uniform vec3 uAccentColor;
+  uniform float uLightMode;
 
   varying vec3 vNormal;
-  varying vec3 vPosition;
-  varying vec3 vViewPosition;
-  varying float vDisplacement;
+  varying vec3 vWorldPos;
+  varying vec3 vViewDir;
+  varying float vRidge;
 
   void main() {
-    vec3 viewDir = normalize(vViewPosition);
-    vec3 normal = normalize(vNormal);
+    vec3 N = normalize(vNormal);
+    vec3 V = normalize(vViewDir);
 
-    float fresnel = pow(1.0 - max(dot(viewDir, normal), 0.0), 2.4);
-    float band = sin(vPosition.y * 3.8 - uTime * 1.6 + uScroll * 6.0) * 0.5 + 0.5;
-    float energyMix = clamp(band * 0.65 + vDisplacement * 2.1 + 0.2, 0.0, 1.0);
+    vec3 keyLight = normalize(vec3(2.4, 3.2, 2.8));
+    vec3 fillLight = normalize(vec3(-3.0, -1.2, 1.5));
 
-    vec3 baseColor = mix(uColorA, uColorB, energyMix);
-    vec3 specular = uRimColor * fresnel * 1.65;
-    vec3 coreGlow = mix(baseColor * 0.45, baseColor * 1.15, fresnel) + specular;
+    float diffKey = max(dot(N, keyLight), 0.0);
+    float diffFill = max(dot(N, fillLight), 0.0);
 
-    // Subtle scanline micro-shimmer
-    float scan = sin(vPosition.x * 18.0 + uTime * 3.0) * 0.04;
-    gl_FragColor = vec4(coreGlow + scan, 0.94);
+    vec3 H = normalize(keyLight + V);
+    float spec = pow(max(dot(N, H), 0.0), 42.0);
+    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.1);
+
+    // Anisotropic chrome reflection bands
+    float stripe = smoothstep(0.35, 0.85, sin(N.y * 9.0 + N.x * 4.0) * 0.5 + 0.5);
+
+    vec3 metal = mix(uBaseColor, uHighlightColor, diffKey * 0.65 + stripe * 0.28);
+    metal += uHighlightColor * spec * (uLightMode > 0.5 ? 0.55 : 0.85);
+    metal += uAccentColor * fresnel * (0.72 + vRidge * 0.45);
+    metal += uBaseColor * diffFill * 0.22;
+
+    gl_FragColor = vec4(metal, 1.0);
   }
 `;
 
-function KineticCore({
+function FerrofluidRig({
   scrollProgressRef,
   pointerRef,
-  theme,
-  wireframe,
+  sculptureMode,
+  isLightTheme,
   calmMode,
+  activeAccentHex,
 }: Scene3DProps) {
-  const groupRef = useRef<THREE.Group>(null);
-  const knotRef = useRef<THREE.Mesh>(null);
-  const shellRef = useRef<THREE.Mesh>(null);
-  const ring1Ref = useRef<THREE.Mesh>(null);
-  const ring2Ref = useRef<THREE.Mesh>(null);
-  const ring3Ref = useRef<THREE.Mesh>(null);
-  const satellitesRef = useRef<THREE.Group>(null);
+  const rigRef = useRef<THREE.Group>(null);
+  const coreRef = useRef<THREE.Mesh>(null);
+  const ringARef = useRef<THREE.Mesh>(null);
+  const ringBRef = useRef<THREE.Mesh>(null);
+  const particlesRef = useRef<THREE.Points>(null);
   const { camera } = useThree();
-
-  const palette = THEME_PALETTES[theme];
 
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
       uScroll: { value: 0 },
       uMouse: { value: new THREE.Vector2(0, 0) },
-      uIntensity: { value: 1.0 },
-      uColorA: { value: new THREE.Color(palette.colorA) },
-      uColorB: { value: new THREE.Color(palette.colorB) },
-      uRimColor: { value: new THREE.Color(palette.rim) },
+      uEnergy: { value: 1.0 },
+      uBaseColor: { value: new THREE.Color('#141418') },
+      uHighlightColor: { value: new THREE.Color('#e8e4dc') },
+      uAccentColor: { value: new THREE.Color('#ff4d29') },
+      uLightMode: { value: 0 },
     }),
     []
   );
 
-  const satellitePositions = useMemo(() => {
-    const items: Array<{ pos: [number, number, number]; scale: number }> = [];
-    for (let i = 0; i < 8; i++) {
-      const angle = (i / 8) * Math.PI * 2;
-      const radius = 2.65 + (i % 2) * 0.45;
-      items.push({
-        pos: [
-          Math.cos(angle) * radius,
-          Math.sin(angle * 2) * 0.85,
-          Math.sin(angle) * radius,
-        ],
-        scale: 0.08 + (i % 3) * 0.035,
-      });
+  const particleGeometry = useMemo(() => {
+    const count = 420;
+    const positions = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const r = 2.8 + Math.random() * 4.5;
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta) * 0.7;
+      positions[i * 3 + 2] = r * Math.cos(phi);
     }
-    return items;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    return geo;
   }, []);
 
   useFrame((state, delta) => {
@@ -178,173 +192,134 @@ function KineticCore({
     const scroll = scrollProgressRef.current;
     const px = pointerRef.current.x;
     const py = pointerRef.current.y;
-    const speedFactor = calmMode ? 0.35 : 1.0;
+    const rate = calmMode ? 0.25 : 1.0;
 
-    uniforms.uTime.value = t * speedFactor;
+    uniforms.uTime.value = t * rate;
     uniforms.uScroll.value = THREE.MathUtils.lerp(uniforms.uScroll.value, scroll, 0.08);
     uniforms.uMouse.value.lerp(new THREE.Vector2(px, py), 0.08);
-    uniforms.uIntensity.value = THREE.MathUtils.lerp(
-      uniforms.uIntensity.value,
-      calmMode ? 0.35 : 1.0,
-      0.06
+
+    const targetEnergy =
+      sculptureMode === 'monolith' ? 0.15 : calmMode ? 0.45 : 1.0;
+    uniforms.uEnergy.value = THREE.MathUtils.lerp(uniforms.uEnergy.value, targetEnergy, 0.06);
+
+    uniforms.uLightMode.value = isLightTheme ? 1.0 : 0.0;
+    uniforms.uBaseColor.value.lerp(
+      new THREE.Color(isLightTheme ? '#1c1c22' : '#101014'),
+      0.08
     );
-    uniforms.uColorA.value.lerp(new THREE.Color(palette.colorA), 0.08);
-    uniforms.uColorB.value.lerp(new THREE.Color(palette.colorB), 0.08);
-    uniforms.uRimColor.value.lerp(new THREE.Color(palette.rim), 0.08);
+    uniforms.uHighlightColor.value.lerp(
+      new THREE.Color(isLightTheme ? '#8f8b82' : '#ebe7df'),
+      0.08
+    );
+    uniforms.uAccentColor.value.lerp(new THREE.Color(activeAccentHex), 0.09);
 
-    if (groupRef.current) {
-      // Scroll choreography: hero right -> mid left -> panoramic center -> contact serene right
+    if (rigRef.current) {
+      // Hero right -> subtle background left during Selected Works -> centered horizon at footer
       const targetX =
-        scroll < 0.25
-          ? THREE.MathUtils.lerp(1.65, -1.85, scroll / 0.25)
+        scroll < 0.22
+          ? THREE.MathUtils.lerp(1.55, 2.05, scroll / 0.22)
           : scroll < 0.65
-            ? THREE.MathUtils.lerp(-1.85, 0.1, (scroll - 0.25) / 0.4)
-            : THREE.MathUtils.lerp(0.1, 1.4, (scroll - 0.65) / 0.35);
+            ? THREE.MathUtils.lerp(2.05, -2.0, (scroll - 0.22) / 0.43)
+            : THREE.MathUtils.lerp(-2.0, 1.35, (scroll - 0.65) / 0.35);
 
-      const targetY = Math.sin(scroll * Math.PI * 2) * 0.45 - py * 0.25;
+      const targetY =
+        scroll < 0.22
+          ? 0.05
+          : Math.sin(scroll * Math.PI * 1.5) * 0.35;
+
       const targetScale =
-        scroll < 0.35
-          ? THREE.MathUtils.lerp(1.05, 0.86, scroll / 0.35)
-          : scroll < 0.75
-            ? THREE.MathUtils.lerp(0.86, 0.74, (scroll - 0.35) / 0.4)
-            : THREE.MathUtils.lerp(0.74, 0.96, (scroll - 0.75) / 0.25);
+        scroll < 0.22
+          ? THREE.MathUtils.lerp(1.05, 0.9, scroll / 0.22)
+          : scroll < 0.72
+            ? THREE.MathUtils.lerp(0.9, 0.78, (scroll - 0.22) / 0.5)
+            : THREE.MathUtils.lerp(0.78, 0.94, (scroll - 0.72) / 0.28);
 
-      groupRef.current.position.x = THREE.MathUtils.lerp(
-        groupRef.current.position.x,
-        targetX + px * 0.35,
+      rigRef.current.position.x = THREE.MathUtils.lerp(
+        rigRef.current.position.x,
+        targetX + px * 0.25,
         0.05
       );
-      groupRef.current.position.y = THREE.MathUtils.lerp(
-        groupRef.current.position.y,
-        targetY,
+      rigRef.current.position.y = THREE.MathUtils.lerp(
+        rigRef.current.position.y,
+        targetY - py * 0.18,
         0.05
       );
-      groupRef.current.scale.setScalar(
-        THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, 0.05)
+      rigRef.current.scale.setScalar(
+        THREE.MathUtils.lerp(rigRef.current.scale.x, targetScale, 0.05)
       );
     }
 
-    // Smooth scroll-driven camera orbit
-    const camTargetZ = 6.2 + Math.sin(scroll * Math.PI) * 1.4;
-    const camTargetX = px * 0.45 + Math.sin(scroll * Math.PI * 2) * 0.5;
-    const camTargetY = -py * 0.35 + (scroll - 0.5) * 0.6;
-    camera.position.x = THREE.MathUtils.lerp(camera.position.x, camTargetX, 0.04);
-    camera.position.y = THREE.MathUtils.lerp(camera.position.y, camTargetY, 0.04);
-    camera.position.z = THREE.MathUtils.lerp(camera.position.z, camTargetZ, 0.04);
+    camera.position.x = THREE.MathUtils.lerp(camera.position.x, px * 0.3, 0.04);
+    camera.position.y = THREE.MathUtils.lerp(camera.position.y, -py * 0.22, 0.04);
+    camera.position.z = THREE.MathUtils.lerp(
+      camera.position.z,
+      5.8 + Math.sin(scroll * Math.PI) * 1.1,
+      0.04
+    );
     camera.lookAt(0, 0, 0);
 
-    if (knotRef.current) {
-      knotRef.current.rotation.x += delta * 0.26 * speedFactor;
-      knotRef.current.rotation.y += delta * 0.38 * speedFactor + px * 0.004;
+    if (coreRef.current) {
+      coreRef.current.rotation.y += delta * 0.18 * rate + px * 0.0025;
+      coreRef.current.rotation.x += delta * 0.09 * rate;
     }
-    if (shellRef.current) {
-      shellRef.current.rotation.y -= delta * 0.18 * speedFactor;
-      shellRef.current.rotation.z += delta * 0.14 * speedFactor;
+    if (ringARef.current) {
+      ringARef.current.rotation.z += delta * 0.22 * rate;
+      ringARef.current.rotation.x = 1.15 + py * 0.15;
     }
-    if (ring1Ref.current) {
-      ring1Ref.current.rotation.z += delta * 0.32 * speedFactor;
-      ring1Ref.current.rotation.x = 1.15 + Math.sin(t * 0.4) * 0.15;
+    if (ringBRef.current) {
+      ringBRef.current.rotation.z -= delta * 0.16 * rate;
+      ringBRef.current.rotation.y = 0.75 + px * 0.2;
     }
-    if (ring2Ref.current) {
-      ring2Ref.current.rotation.z -= delta * 0.24 * speedFactor;
-      ring2Ref.current.rotation.y = 0.8 + Math.cos(t * 0.35) * 0.2;
-    }
-    if (ring3Ref.current) {
-      ring3Ref.current.rotation.x += delta * 0.18 * speedFactor;
-      ring3Ref.current.rotation.y += delta * 0.28 * speedFactor;
-    }
-    if (satellitesRef.current) {
-      satellitesRef.current.rotation.y += delta * 0.22 * speedFactor;
-      satellitesRef.current.rotation.x = Math.sin(t * 0.25) * 0.22;
+    if (particlesRef.current) {
+      particlesRef.current.rotation.y += delta * 0.04 * rate;
     }
   });
 
   return (
-    <>
-      <ambientLight intensity={0.45} />
-      <pointLight position={[5, 5, 5]} intensity={2.2} color={palette.light} />
-      <pointLight position={[-5, -4, 3]} intensity={1.5} color={palette.colorB} />
+    <group ref={rigRef} position={[1.55, 0.05, 0]}>
+      <mesh ref={coreRef}>
+        {sculptureMode === 'monolith' ? (
+          <dodecahedronGeometry args={[1.45, 2]} />
+        ) : (
+          <icosahedronGeometry args={[1.42, 48]} />
+        )}
+        <shaderMaterial
+          vertexShader={FERRO_VERTEX}
+          fragmentShader={FERRO_FRAGMENT}
+          uniforms={uniforms}
+          wireframe={sculptureMode === 'wireframe'}
+        />
+      </mesh>
 
-      <group ref={groupRef} position={[1.65, 0, 0]}>
-        <Float
-          speed={calmMode ? 0.8 : 1.8}
-          rotationIntensity={calmMode ? 0.15 : 0.4}
-          floatIntensity={calmMode ? 0.2 : 0.45}
-        >
-          {/* Inner iridescent shader torus-knot */}
-          <mesh ref={knotRef}>
-            <torusKnotGeometry args={[1.05, 0.32, 180, 28, 2, 3]} />
-            <shaderMaterial
-              vertexShader={VERTEX_SHADER}
-              fragmentShader={FRAGMENT_SHADER}
-              uniforms={uniforms}
-              wireframe={wireframe}
-              transparent
-            />
-          </mesh>
+      {/* Precision architectural meridian rings */}
+      <mesh ref={ringARef}>
+        <torusGeometry args={[2.18, 0.007, 12, 140]} />
+        <meshBasicMaterial
+          color={activeAccentHex}
+          transparent
+          opacity={isLightTheme ? 0.55 : 0.65}
+        />
+      </mesh>
 
-          {/* Outer crystalline wireframe geodesic cage */}
-          <mesh ref={shellRef} scale={1.72}>
-            <icosahedronGeometry args={[1, 2]} />
-            <meshBasicMaterial
-              color={palette.rim}
-              wireframe
-              transparent
-              opacity={wireframe ? 0.34 : 0.14}
-            />
-          </mesh>
+      <mesh ref={ringBRef}>
+        <torusGeometry args={[2.45, 0.005, 12, 140]} />
+        <meshBasicMaterial
+          color={isLightTheme ? '#3f3e39' : '#71717a'}
+          transparent
+          opacity={0.35}
+        />
+      </mesh>
 
-          {/* Telemetry orbital rings */}
-          <mesh ref={ring1Ref}>
-            <torusGeometry args={[2.25, 0.012, 12, 120]} />
-            <meshBasicMaterial color={palette.ring} transparent opacity={0.48} />
-          </mesh>
-
-          <mesh ref={ring2Ref}>
-            <torusGeometry args={[2.55, 0.009, 12, 120]} />
-            <meshBasicMaterial color={palette.colorB} transparent opacity={0.35} />
-          </mesh>
-
-          <mesh ref={ring3Ref} rotation={[Math.PI / 3, Math.PI / 4, 0]}>
-            <torusGeometry args={[2.88, 0.008, 12, 120]} />
-            <meshBasicMaterial color="#e2e8f0" transparent opacity={0.18} />
-          </mesh>
-
-          {/* Orbiting engineering-domain polyhedral nodes */}
-          <group ref={satellitesRef}>
-            {satellitePositions.map((sat, idx) => (
-              <mesh key={idx} position={sat.pos} scale={sat.scale}>
-                <octahedronGeometry args={[1, 0]} />
-                <meshStandardMaterial
-                  color={idx % 2 === 0 ? palette.rim : palette.colorB}
-                  emissive={idx % 2 === 0 ? palette.colorA : palette.colorB}
-                  emissiveIntensity={1.6}
-                  wireframe={wireframe}
-                />
-              </mesh>
-            ))}
-          </group>
-        </Float>
-      </group>
-
-      {/* Deep GPU starfield */}
-      <Sparkles
-        count={calmMode ? 90 : 220}
-        scale={[18, 12, 12]}
-        size={2.1}
-        speed={calmMode ? 0.15 : 0.5}
-        opacity={0.55}
-        color={palette.rim}
-      />
-      <Sparkles
-        count={calmMode ? 50 : 120}
-        scale={[14, 10, 10]}
-        size={1.6}
-        speed={calmMode ? 0.1 : 0.35}
-        opacity={0.4}
-        color={palette.colorB}
-      />
-    </>
+      <points ref={particlesRef} geometry={particleGeometry}>
+        <pointsMaterial
+          size={0.026}
+          color={isLightTheme ? '#27272a' : '#d4d4d8'}
+          transparent
+          opacity={isLightTheme ? 0.32 : 0.45}
+          sizeAttenuation
+        />
+      </points>
+    </group>
   );
 }
 
@@ -353,13 +328,11 @@ export default function Scene3D(props: Scene3DProps) {
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
       <Canvas
         dpr={[1, 1.75]}
-        camera={{ position: [0, 0, 6.2], fov: 46, near: 0.1, far: 100 }}
+        camera={{ position: [0, 0, 5.8], fov: 44, near: 0.1, far: 80 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
-        <KineticCore {...props} />
+        <FerrofluidRig {...props} />
       </Canvas>
-      {/* Vignette & contrast guard so HTML typography stays razor-sharp */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_72%_40%,transparent_0%,rgba(4,6,13,0.45)_52%,rgba(4,6,13,0.88)_100%)]" />
     </div>
   );
 }

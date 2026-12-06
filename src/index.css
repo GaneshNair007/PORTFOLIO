@@ -1,82 +1,75 @@
 @import "tailwindcss";
 
-@layer base {
-  :root {
-    --bg-obsidian: #04060d;
-    --accent-cyan: #38bdf8;
-    --accent-violet: #8b5cf6;
-    --accent-emerald: #10b981;
-    --accent-amber: #f59e0b;
-  }
+:root {
+  --bg: #0b0b0d;
+  --surface: #131317;
+  --surface-elevated: #1a1a20;
+  --border: #26262e;
+  --ink: #f4f2ed;
+  --ink-muted: #9a978f;
+  --accent: #ff4d29;
+  --accent-ink: #0b0b0d;
+}
 
+:root[data-theme="paper"] {
+  --bg: #f4f2ed;
+  --surface: #eae6dd;
+  --surface-elevated: #e1dcd1;
+  --border: #cec9bd;
+  --ink: #111113;
+  --ink-muted: #59564e;
+  --accent: #d93817;
+  --accent-ink: #f4f2ed;
+}
+
+@layer base {
   html {
-    background-color: #04060d;
-    color: #f1f5f9;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     overflow-x: hidden;
   }
 
   body {
-    background-color: #04060d;
+    background-color: var(--bg);
+    color: var(--ink);
     overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
   }
 }
 
 .font-display {
-  font-family: 'Syne', 'Inter', sans-serif;
+  font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-serif-italic {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
 }
 
 .font-mono-tech {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 }
 
-/* Editorial kinetic gradient text */
-.text-kinetic {
-  background: linear-gradient(120deg, #ffffff 0%, #7dd3fc 38%, #c4b5fd 70%, #6ee7b7 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: shimmerFlow 8s linear infinite;
+.editorial-surface {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
 }
 
-@keyframes shimmerFlow {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: 200% 50%;
-  }
+.editorial-hairline {
+  border-color: var(--border);
 }
 
-/* Subtle architectural grid overlay */
-.bg-telemetry-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* Single floating overlay surface for command palette & active modal */
+.floating-overlay {
+  background-color: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
 }
 
-/* Glassmorphic editorial surfaces */
-.glass-panel {
-  background: linear-gradient(145deg, rgba(15, 23, 42, 0.68), rgba(7, 11, 22, 0.82));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.glass-panel-hover {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.glass-panel-hover:hover {
-  border-color: rgba(56, 189, 248, 0.42);
-  box-shadow: 0 28px 70px -18px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-/* Infinite kinetic marquee */
-@keyframes marqueeScroll {
+/* Subtle architectural marquee */
+@keyframes tickerScroll {
   0% {
     transform: translateX(0);
   }
@@ -85,39 +78,42 @@
   }
 }
 
-.animate-marquee {
+.animate-ticker {
   display: flex;
   width: max-content;
-  animation: marqueeScroll 32s linear infinite;
+  animation: tickerScroll 36s linear infinite;
 }
 
-.animate-marquee:hover {
+.animate-ticker:hover {
   animation-play-state: paused;
 }
 
-/* Custom sleek scrollbar */
+/* Clean accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #04060d;
+  background: var(--bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.22);
-  border-radius: 999px;
+  background: var(--border);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.55);
+  background: var(--accent);
 }
 
-/* Print styles for accessible Resume modal / view */
 @media print {
   body {
     background: #ffffff !important;
-    color: #0f172a !important;
+    color: #111113 !important;
   }
   .no-print {
     display: none !important;

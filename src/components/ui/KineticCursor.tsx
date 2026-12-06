@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 export default function KineticCursor({ enabled }: { enabled: boolean }) {
   const ringRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
-  const [label, setLabel] = useState<string>('');
+  const [label, setLabel] = useState('');
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -22,7 +22,6 @@ export default function KineticCursor({ enabled }: { enabled: boolean }) {
       mouseX = e.clientX;
       mouseY = e.clientY;
       setVisible(true);
-
       const target = (e.target as HTMLElement | null)?.closest('[data-cursor]');
       setLabel(target?.getAttribute('data-cursor') || '');
     };
@@ -30,8 +29,8 @@ export default function KineticCursor({ enabled }: { enabled: boolean }) {
     const onLeave = () => setVisible(false);
 
     const tick = () => {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
 
       if (dotRef.current) {
         dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
@@ -59,18 +58,18 @@ export default function KineticCursor({ enabled }: { enabled: boolean }) {
     <div className="pointer-events-none fixed inset-0 z-[90] hidden lg:block" aria-hidden="true">
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_12px_rgba(56,189,248,0.9)]"
+        className="fixed top-0 left-0 -ml-1 -mt-1 h-2 w-2 rounded-full bg-[var(--accent)]"
       />
       <div
         ref={ringRef}
-        className={`fixed top-0 left-0 flex items-center justify-center rounded-full border transition-[width,height,margin,background-color,border-color] duration-200 ${
+        className={`fixed top-0 left-0 flex items-center justify-center rounded-full border transition-[width,height,margin,background-color,border-color] duration-150 ${
           label
-            ? '-ml-10 -mt-10 h-20 w-20 border-cyan-300/70 bg-cyan-400/15 backdrop-blur-sm'
-            : '-ml-4 -mt-4 h-8 w-8 border-cyan-400/45 bg-transparent'
+            ? '-ml-9 -mt-9 h-18 w-18 border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)]'
+            : '-ml-4 -mt-4 h-8 w-8 border-[var(--ink-muted)]/40 bg-transparent'
         }`}
       >
         {label && (
-          <span className="font-mono-tech text-[10px] font-semibold tracking-widest text-cyan-200">
+          <span className="font-mono-tech text-[10px] font-semibold tracking-wider">
             {label}
           </span>
         )}
