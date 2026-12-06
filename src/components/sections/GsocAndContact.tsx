@@ -61,7 +61,7 @@ export default function GsocAndContact() {
         </div>
       </section>
 
-      <section id="contact" className="relative z-10 pt-10 pb-20">
+      <section id="contact" className="relative z-10 pt-10 pb-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
           <div className="editorial-surface rounded-sm p-6 sm:p-10">
             <div className="grid gap-10 lg:grid-cols-12">
@@ -162,7 +162,7 @@ export default function GsocAndContact() {
             </div>
           </div>
 
-          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6 font-mono-tech text-xs text-[var(--ink-muted)]">
+          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6 pb-8 font-mono-tech text-xs text-[var(--ink-muted)]">
             <span>{PROFILE.name} ({PROFILE.handle})</span>
             <span>{PROFILE.location} · {PROFILE.coordinates}</span>
           </footer>

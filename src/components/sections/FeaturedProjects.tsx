@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { ExternalLink, ArrowUpRight } from 'lucide-react';
 import { PROJECTS, type ProjectEntry } from '../../data/portfolioData';
 
@@ -13,23 +13,22 @@ export default function FeaturedProjects({
 }: FeaturedProjectsProps) {
   const featured = PROJECTS.filter((p) => p.featured);
   const [hovered, setHovered] = useState<ProjectEntry | null>(null);
-  const previewRef = useRef<HTMLDivElement>(null);
+  const [previewPos, setPreviewPos] = useState({ x: 40, y: 140 });
 
-  useEffect(() => {
-    if (!hovered) return;
-    const onMove = (e: MouseEvent) => {
-      if (!previewRef.current) return;
-      const x = Math.min(e.clientX + 24, window.innerWidth - 360);
-      const y = Math.min(Math.max(e.clientY - 90, 80), window.innerHeight - 240);
-      previewRef.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    };
-    window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
-  }, [hovered]);
+  const clampPos = (clientX: number, clientY: number) => ({
+    x: Math.min(Math.max(clientX + 24, 16), window.innerWidth - 360),
+    y: Math.min(Math.max(clientY - 90, 80), window.innerHeight - 240),
+  });
 
-  const handleEnter = (project: ProjectEntry) => {
+  const handleEnter = (project: ProjectEntry, e: React.MouseEvent<HTMLDivElement>) => {
     setHovered(project);
+    setPreviewPos(clampPos(e.clientX, e.clientY));
     onHoverAccent(project.accentHex);
+  };
+
+  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!hovered) return;
+    setPreviewPos(clampPos(e.clientX, e.clientY));
   };
 
   const handleLeave = () => {
@@ -53,13 +52,17 @@ export default function FeaturedProjects({
         </div>
 
         {/* Dennis Snellenberg full-bleed editorial row index */}
-        <div className="border-t border-[var(--border)]" onMouseLeave={handleLeave}>
+        <div
+          className="border-t border-[var(--border)]"
+          onMouseMove={handleMove}
+          onMouseLeave={handleLeave}
+        >
           {featured.map((project, idx) => {
             const isHovered = hovered?.id === project.id;
             return (
               <div
                 key={project.id}
-                onMouseEnter={() => handleEnter(project)}
+                onMouseEnter={(e) => handleEnter(project, e)}
                 data-cursor="VIEW"
                 className="group relative border-b border-[var(--border)] transition-colors hover:bg-[var(--surface)]/75"
               >
@@ -121,9 +124,12 @@ export default function FeaturedProjects({
       {/* Cursor-tracked floating preview card on desktop */}
       {hovered && (
         <div
-          ref={previewRef}
-          className="pointer-events-none fixed top-0 left-0 z-40 hidden w-[340px] rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl lg:block"
-          style={{ borderTopWidth: '3px', borderTopColor: hovered.accentHex }}
+          className="pointer-events-none fixed top-0 left-0 z-40 hidden w-[340px] rounded-sm border border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl transition-transform duration-75 ease-out lg:block"
+          style={{
+            transform: `translate3d(${previewPos.x}px, ${previewPos.y}px, 0)`,
+            borderTopWidth: '3px',
+            borderTopColor: hovered.accentHex,
+          }}
           aria-hidden="true"
         >
           <div className="flex items-center justify-between font-mono-tech text-[11px] text-[var(--ink-muted)]">

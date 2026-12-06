@@ -204,23 +204,23 @@ function FerrofluidRig({
 
     uniforms.uLightMode.value = isLightTheme ? 1.0 : 0.0;
     uniforms.uBaseColor.value.lerp(
-      new THREE.Color(isLightTheme ? '#1c1c22' : '#101014'),
+      new THREE.Color(isLightTheme ? '#dcd7cc' : '#0f0f13'),
       0.08
     );
     uniforms.uHighlightColor.value.lerp(
-      new THREE.Color(isLightTheme ? '#8f8b82' : '#ebe7df'),
+      new THREE.Color(isLightTheme ? '#faf8f3' : '#cfcac0'),
       0.08
     );
     uniforms.uAccentColor.value.lerp(new THREE.Color(activeAccentHex), 0.09);
 
     if (rigRef.current) {
-      // Hero right -> subtle background left during Selected Works -> centered horizon at footer
+      // Keep sculpture clear of left-aligned text in Hero and gently recede during dense reading sections
       const targetX =
         scroll < 0.22
-          ? THREE.MathUtils.lerp(1.55, 2.05, scroll / 0.22)
+          ? THREE.MathUtils.lerp(2.05, 2.35, scroll / 0.22)
           : scroll < 0.65
-            ? THREE.MathUtils.lerp(2.05, -2.0, (scroll - 0.22) / 0.43)
-            : THREE.MathUtils.lerp(-2.0, 1.35, (scroll - 0.65) / 0.35);
+            ? THREE.MathUtils.lerp(2.35, -2.35, (scroll - 0.22) / 0.43)
+            : THREE.MathUtils.lerp(-2.35, 1.85, (scroll - 0.65) / 0.35);
 
       const targetY =
         scroll < 0.22
@@ -229,10 +229,10 @@ function FerrofluidRig({
 
       const targetScale =
         scroll < 0.22
-          ? THREE.MathUtils.lerp(1.05, 0.9, scroll / 0.22)
+          ? THREE.MathUtils.lerp(0.92, 0.82, scroll / 0.22)
           : scroll < 0.72
-            ? THREE.MathUtils.lerp(0.9, 0.78, (scroll - 0.22) / 0.5)
-            : THREE.MathUtils.lerp(0.78, 0.94, (scroll - 0.72) / 0.28);
+            ? THREE.MathUtils.lerp(0.82, 0.72, (scroll - 0.22) / 0.5)
+            : THREE.MathUtils.lerp(0.72, 0.86, (scroll - 0.72) / 0.28);
 
       rigRef.current.position.x = THREE.MathUtils.lerp(
         rigRef.current.position.x,
@@ -333,6 +333,14 @@ export default function Scene3D(props: Scene3DProps) {
       >
         <FerrofluidRig {...props} />
       </Canvas>
+      {/* Directional contrast veil keeps editorial text crisp in both Obsidian and Paper themes */}
+      <div
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'linear-gradient(90deg, color-mix(in srgb, var(--bg) 88%, transparent) 0%, color-mix(in srgb, var(--bg) 54%, transparent) 46%, color-mix(in srgb, var(--bg) 18%, transparent) 100%)',
+        }}
+      />
     </div>
   );
 }
