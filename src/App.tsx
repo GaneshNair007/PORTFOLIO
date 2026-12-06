@@ -14,7 +14,8 @@ import HelmetRevealSection from './components/sections/HelmetRevealSection';
 import FinishLineSection from './components/sections/FinishLineSection';
 import ProjectModal from './components/ui/ProjectModal';
 import ResumeModal from './components/ui/ResumeModal';
-import type { ProjectEntry } from './data/projects';
+import RaceHud from './components/ui/RaceHud';
+import { CIRCUIT_CHECKPOINTS, type ProjectEntry } from './data/projects';
 
 const F1CircuitScene = lazy(() => import('./components/experience/F1CircuitScene'));
 
@@ -34,7 +35,8 @@ export default function App() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
 
-  const scrollProgressRef = useRef(0);
+  const raceProgressRef = useRef(0);
+  const [raceProgress, setRaceProgress] = useState(0);
   const pointerRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -76,8 +78,16 @@ export default function App() {
         1
       );
       const pct = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
-      scrollProgressRef.current = pct;
       setScrollPct(pct);
+
+      const turns = document.getElementById('work');
+      if (turns) {
+        const turnsTop = turns.getBoundingClientRect().top + window.scrollY;
+        const focusLine = window.scrollY + window.innerHeight * 0.5;
+        const raw = (focusLine - turnsTop) / Math.max(turns.offsetHeight, 1);
+        raceProgressRef.current = raw;
+        setRaceProgress(Math.min(Math.max(raw, 0), 1));
+      }
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -87,15 +97,23 @@ export default function App() {
 
     updateScroll();
     window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('resize', updateScroll);
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
     return () => {
       cancelAnimationFrame(rafId);
       lenis?.destroy();
       window.removeEventListener('scroll', updateScroll);
+      window.removeEventListener('resize', updateScroll);
       window.removeEventListener('pointermove', onPointerMove);
     };
   }, []);
+
+  const passedCheckpoints = CIRCUIT_CHECKPOINTS.filter(
+    (cp) => (cp.checkpointProgress ?? 0) <= raceProgress
+  );
+  const currentCheckpoint = passedCheckpoints[passedCheckpoints.length - 1] ?? null;
+  const nextCheckpoint = CIRCUIT_CHECKPOINTS[passedCheckpoints.length] ?? null;
 
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--ink)]">
@@ -104,7 +122,7 @@ export default function App() {
       {enable3D ? (
         <Suspense fallback={<HeroFallback2D />}>
           <F1CircuitScene
-            scrollProgressRef={scrollProgressRef}
+            raceProgressRef={raceProgressRef}
             pointerRef={pointerRef}
             isLightTheme={isLightTheme}
             calmMode={calmMode}
@@ -134,6 +152,7 @@ export default function App() {
         <CircuitCheckpoints
           onSelectProject={setSelectedProject}
           onActiveAccent={setActiveAccentHex}
+          activeTurnId={currentCheckpoint?.id ?? null}
         />
         <GarageSection />
         <PodiumSection />
@@ -144,18 +163,13 @@ export default function App() {
       </main>
 
       {enable3D && (
-        <div className="no-print fixed right-5 bottom-5 z-40 hidden md:flex items-center border border-[var(--border)] bg-[var(--surface)]/95 rounded-sm divide-x divide-[var(--border)]">
-          <span className="px-3 py-1.5 font-mono-tech text-[11px] text-[var(--ink)]">
-            F1 Lap {Math.min(Math.round((scrollPct / 0.56) * 100), 100)}%
-          </span>
-          <button
-            type="button"
-            onClick={() => setCalmMode((c) => !c)}
-            className="px-3 py-1.5 font-mono-tech text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
-          >
-            {calmMode ? 'Resume' : 'Calm'}
-          </button>
-        </div>
+        <RaceHud
+          progress={raceProgress}
+          currentCheckpoint={currentCheckpoint}
+          nextCheckpoint={nextCheckpoint}
+          isCalm={calmMode}
+          onToggleCalm={() => setCalmMode((c) => !c)}
+        />
       )}
 
       <CommandPalette

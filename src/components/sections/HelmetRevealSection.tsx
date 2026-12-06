@@ -84,7 +84,7 @@ export default function HelmetRevealSection() {
               {/* Layer B (Underneath): Ganesh Nair Real Portrait */}
               <img
                 src={PERSONAL.media.facePath}
-                alt="Ganesh Nair portrait revealed underneath helmet"
+                alt="Racing helmet visor revealed underneath the helmet shell"
                 className="h-full w-full object-cover object-top"
               />
 

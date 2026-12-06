@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { CIRCUIT_CHECKPOINTS } from '../../data/projects';
 
 interface F1CircuitSceneProps {
-  scrollProgressRef: React.MutableRefObject<number>;
+  raceProgressRef: React.MutableRefObject<number>;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   isLightTheme: boolean;
   calmMode: boolean;
@@ -222,7 +222,7 @@ function F1Car({
 }
 
 function CircuitRig({
-  scrollProgressRef,
+  raceProgressRef,
   pointerRef,
   isLightTheme,
   calmMode,
@@ -263,9 +263,8 @@ function CircuitRig({
   const finishPos = useMemo(() => curve.getPointAt(0.985), [curve]);
 
   useFrame((_, delta) => {
-    const rawScroll = scrollProgressRef.current;
-    // Act 01 spans 0.00 -> 0.56 of total page scroll; Act 02 lifts camera into editorial fade
-    const targetTrack = THREE.MathUtils.clamp(rawScroll / 0.56, 0, 1);
+    const rawProgress = raceProgressRef.current;
+    const targetTrack = THREE.MathUtils.clamp(rawProgress, 0, 1);
     const prevProgress = smoothProgressRef.current;
     smoothProgressRef.current = THREE.MathUtils.lerp(
       prevProgress,
@@ -290,7 +289,7 @@ function CircuitRig({
     }
 
     // Follow camera during Act 01 -> smoothly pull high & back in Act 02
-    const editorialLift = THREE.MathUtils.smoothstep(rawScroll, 0.54, 0.72);
+    const editorialLift = THREE.MathUtils.smoothstep(rawProgress, 1, 1.35);
     const up = new THREE.Vector3(0, 1, 0);
     const side = new THREE.Vector3().crossVectors(tangent, up).normalize();
 

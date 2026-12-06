@@ -6,11 +6,13 @@ import { CIRCUIT_CHECKPOINTS, type ProjectEntry } from '../../data/projects';
 interface CircuitCheckpointsProps {
   onSelectProject: (project: ProjectEntry) => void;
   onActiveAccent: (hex: string) => void;
+  activeTurnId: string | null;
 }
 
 export default function CircuitCheckpoints({
   onSelectProject,
   onActiveAccent,
+  activeTurnId,
 }: CircuitCheckpointsProps) {
   return (
     <section id="work" className="relative z-10 py-16 sm:py-24">
@@ -33,10 +35,12 @@ export default function CircuitCheckpoints({
             const alignRight = variant === 'right';
             const isTelemetry = variant === 'telemetry';
             const isSplit = variant === 'split';
+            const isActive = cp.id === activeTurnId;
 
             return (
               <motion.article
                 key={cp.id}
+                aria-current={isActive ? 'step' : undefined}
                 initial={{ opacity: 0, y: 26 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
@@ -55,8 +59,12 @@ export default function CircuitCheckpoints({
                       : isTelemetry
                         ? 'lg:col-span-9'
                         : 'lg:col-span-8'
-                  } editorial-surface rounded-sm p-6 sm:p-8`}
-                  style={{ borderTopWidth: '3px', borderTopColor: cp.accentHex }}
+                  } editorial-surface rounded-sm p-6 transition-shadow duration-300 sm:p-8`}
+                  style={{
+                    borderTopWidth: '3px',
+                    borderTopColor: cp.accentHex,
+                    boxShadow: isActive ? `inset 0 0 0 1px ${cp.accentHex}` : undefined,
+                  }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
                     <div className="flex flex-wrap items-center gap-3 font-mono-tech text-xs">
