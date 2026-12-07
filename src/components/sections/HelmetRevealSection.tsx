@@ -214,7 +214,8 @@ export default function HelmetRevealSection() {
               {/* Bottom bar inside portrait */}
               <div
                 onMouseEnter={() => setLensPos(null)}
-                className="relative z-20 -mt-14 mx-3 flex items-center justify-between gap-2 border border-[#272730] bg-[#0e0e10]/95 px-3 py-2"
+                onMouseMove={(e) => e.stopPropagation()}
+                className="absolute right-3 bottom-3 left-3 z-20 flex items-center justify-between gap-2 border border-[#272730] bg-[#0e0e10]/95 px-3 py-2"
               >
                 <span className="font-mono-tech text-[11px] text-[#9b9890]">
                   Move cursor or drag across visor to reveal
