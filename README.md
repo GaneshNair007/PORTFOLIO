@@ -1,30 +1,25 @@
 # Ganesh Nair — Portfolio
 
-The production website is the Figma-built static site stored in **`figma-site/`**.
+This repository now contains the **Figma Make portfolio** as the sole website implementation.
 
-## Source of truth
+## Production source
+- `index.html`
+- `assets/` — Figma Make production bundle, photography, gallery and proof images
+- `favicon.png`
 
-- Edit the website in `figma-site/`.
-- Production build copies `figma-site/` into `dist/`.
-- Cloudflare Workers should publish the `dist/` directory.
-- The legacy React/F1 experiment under `src/` is not part of the production build.
+The legacy F1/React implementation has been removed from the production repository.
 
 ## Local preview
-
 ```bash
 npm install
 npm run build
 npm run preview
 ```
 
-The build intentionally does not compile the legacy application in `src/`. It publishes the static Figma export so the deployed website matches the current Figma-built version.
-
-## Deployment
-
-Configure the Cloudflare Workers build to use:
-
+## Cloudflare Workers deployment
+Configure the production build:
+- Branch: `main`
 - Build command: `npm run build`
-- Build output / assets directory: `dist`
-- Production branch: `main`
+- Output directory / static assets: `dist`
 
-After deployment, verify the live page and its asset URLs. If the Cloudflare build fails, inspect the Workers Builds log for the exact failing step before changing the build command.
+The build copies the root Figma portfolio into `dist/`. Do not deploy the legacy React app or a previous `figma-site/` subdirectory.
