@@ -1,25 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #0b0b0d;
-  --surface: #131317;
-  --surface-elevated: #1a1a20;
-  --border: #26262e;
+  /* Lando Norris Signature Motorsport System */
+  --bg: #0e0e10;
+  --surface: #151519;
+  --surface-elevated: #1d1d23;
+  --border: #272730;
   --ink: #f4f2ed;
-  --ink-muted: #9a978f;
-  --accent: #ff4d29;
-  --accent-ink: #0b0b0d;
+  --ink-muted: #9b9890;
+  --accent: #d1ff00;
+  --accent-ink: #0e0e10;
+
+  /* Editorial Off-White Curtain Tokens (Stark Lando Alternation) */
+  --paper-bg: #f4f2ed;
+  --paper-surface: #eae6dd;
+  --paper-elevated: #e1dcd1;
+  --paper-border: #d0cbc0;
+  --paper-ink: #111113;
+  --paper-muted: #5a574f;
 }
 
 :root[data-theme="paper"] {
   --bg: #f4f2ed;
   --surface: #eae6dd;
-  --surface-elevated: #e1dcd1;
-  --border: #cec9bd;
+  --surface-elevated: #dfd9ce;
+  --border: #cec8bc;
   --ink: #111113;
   --ink-muted: #59564e;
-  --accent: #d93817;
-  --accent-ink: #f4f2ed;
+  --accent: #111113;
+  --accent-ink: #d1ff00;
+
+  --paper-bg: #0e0e10;
+  --paper-surface: #151519;
+  --paper-elevated: #1d1d23;
+  --paper-border: #272730;
+  --paper-ink: #f4f2ed;
+  --paper-muted: #9b9890;
 }
 
 @layer base {
@@ -39,6 +55,11 @@
 }
 
 .font-display {
+  font-family: 'Barlow Condensed', 'Syne', 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-syne {
   font-family: 'Syne', 'Plus Jakarta Sans', sans-serif;
 }
 
@@ -56,19 +77,64 @@
   border: 1px solid var(--border);
 }
 
-.editorial-hairline {
-  border-color: var(--border);
+.paper-section {
+  background-color: var(--paper-bg);
+  color: var(--paper-ink);
+  border-top: 1px solid var(--paper-border);
+  border-bottom: 1px solid var(--paper-border);
 }
 
-/* Single floating overlay surface for command palette & active modal */
+.paper-card {
+  background-color: var(--paper-surface);
+  border: 1px solid var(--paper-border);
+  color: var(--paper-ink);
+}
+
+.lando-topo-dark {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(209, 255, 0, 0.06) 0%, transparent 45%),
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 72px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
+      transparent 1px,
+      transparent 72px
+    );
+}
+
+.lando-topo-paper {
+  background-image:
+    repeating-linear-gradient(
+      to right,
+      rgba(17, 17, 19, 0.045) 0px,
+      rgba(17, 17, 19, 0.045) 1px,
+      transparent 1px,
+      transparent 72px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(17, 17, 19, 0.045) 0px,
+      rgba(17, 17, 19, 0.045) 1px,
+      transparent 1px,
+      transparent 72px
+    );
+}
+
 .floating-overlay {
-  background-color: color-mix(in srgb, var(--surface) 88%, transparent);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background-color: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border);
 }
 
-/* Subtle architectural marquee */
+/* Lando-style continuous marquee ticker */
 @keyframes tickerScroll {
   0% {
     transform: translateX(0);
@@ -81,14 +147,13 @@
 .animate-ticker {
   display: flex;
   width: max-content;
-  animation: tickerScroll 36s linear infinite;
+  animation: tickerScroll 30s linear infinite;
 }
 
 .animate-ticker:hover {
   animation-play-state: paused;
 }
 
-/* Clean accessible focus ring */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;

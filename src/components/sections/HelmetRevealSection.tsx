@@ -6,7 +6,6 @@ export default function HelmetRevealSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [lensPos, setLensPos] = useState<{ x: number; y: number } | null>(null);
   const [revealAll, setRevealAll] = useState(false);
-  const [customHelmetMissing, setCustomHelmetMissing] = useState(false);
 
   const updatePointer = (clientX: number, clientY: number) => {
     const el = containerRef.current;
@@ -32,7 +31,7 @@ export default function HelmetRevealSection() {
     setLensPos(null);
   };
 
-  const radius = 115;
+  const radius = 120;
   const maskStyle: React.CSSProperties = revealAll
     ? {
         WebkitMaskImage: 'radial-gradient(circle 0px at 50% 50%, black 0%, transparent 0%)',
@@ -47,30 +46,28 @@ export default function HelmetRevealSection() {
       : {};
 
   return (
-    <section id="about" className="relative z-10 py-20 sm:py-28">
+    <section id="about" className="paper-section lando-topo-paper relative z-10 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Editorial Transition Header */}
-        <div className="border-t border-[var(--border)] pt-14">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <p className="font-mono-tech text-xs text-[var(--accent)]">
-                ACT 02 · BEHIND THE HELMET
-              </p>
-              <h2 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-[var(--ink)] sm:text-6xl">
-                The person{' '}
-                <span className="font-serif-italic font-normal text-[var(--accent)]">
-                  behind the code.
-                </span>
-              </h2>
-            </div>
-            <div className="font-mono-tech text-xs text-[var(--ink-muted)]">
-              ON TRACK · OFF TRACK
-            </div>
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--paper-border)] pb-8">
+          <div>
+            <p className="font-mono-tech text-xs font-semibold uppercase tracking-widest text-[var(--paper-muted)]">
+              ACT 02 · OFF TRACK · BEHIND THE HELMET
+            </p>
+            <h2 className="mt-2 font-display text-5xl font-extrabold uppercase leading-[0.9] tracking-tight text-[var(--paper-ink)] sm:text-7xl">
+              The person{' '}
+              <span className="font-serif-italic font-normal lowercase tracking-normal">
+                behind the code.
+              </span>
+            </h2>
+          </div>
+          <div className="rounded-sm bg-[#d1ff00] px-3 py-1.5 font-mono-tech text-xs font-bold text-[#0e0e10]">
+            ON TRACK · OFF TRACK
           </div>
         </div>
 
         <div className="mt-12 grid items-start gap-12 lg:grid-cols-12">
-          {/* Left: Signature Circular Helmet-to-Face Reveal */}
+          {/* Left: Signature Circular Lando Helmet-to-Face Reveal */}
           <div className="lg:col-span-6">
             <div
               ref={containerRef}
@@ -79,99 +76,133 @@ export default function HelmetRevealSection() {
               onTouchStart={handleTouchMove}
               onTouchMove={handleTouchMove}
               data-cursor="LENS"
-              className="editorial-surface relative aspect-[4/5] w-full overflow-hidden rounded-sm select-none"
+              className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-[var(--paper-border)] bg-[#0e0e10] select-none shadow-xl"
             >
-              {/* Layer B (Underneath): Ganesh Nair Real Portrait */}
+              {/* Layer B (Underneath): Ganesh Nair Real Portrait (face aligned to helmet visor when lens-peeking) */}
               <img
                 src={PERSONAL.media.facePath}
                 alt="Ganesh Nair portrait revealed underneath helmet"
-                className="h-full w-full object-cover object-top"
+                className={`h-full w-full object-cover transition-transform duration-500 ${
+                  revealAll
+                    ? 'object-top scale-100'
+                    : 'object-[50%_12%] scale-[1.24] origin-[50%_14%]'
+                }`}
               />
 
-              {/* Layer A (Top): Custom helmet.jpg if present, or aligned F1 Visor Helmet Graphic */}
+              {/* Layer A (Top): Lando-inspired Carbon & Electric Volt-Lime Racing Helmet */}
               <div
                 className="pointer-events-none absolute inset-0 transition-opacity duration-200"
                 style={maskStyle}
               >
-                {!customHelmetMissing ? (
-                  <img
-                    src={PERSONAL.media.helmetCustomPath}
-                    alt="Ganesh Nair wearing racing helmet"
-                    onError={() => setCustomHelmetMissing(true)}
-                    className="h-full w-full object-cover object-top"
+                <div className="relative flex h-full w-full flex-col items-center justify-start bg-[#0e0e10] px-6 pt-5 pb-16">
+                  <div
+                    className="pointer-events-none absolute inset-0 opacity-20"
+                    style={{
+                      backgroundImage:
+                        'radial-gradient(circle at 50% 35%, rgba(209, 255, 0, 0.35), transparent 60%)',
+                    }}
                   />
-                ) : (
-                  <div className="relative flex h-full w-full flex-col items-center justify-center bg-[#0d0d11] p-6 text-center">
-                    {/* Crisp F1 Carbon & Vermilion Helmet Visor Graphic */}
-                    <svg
-                      viewBox="0 0 360 420"
-                      className="h-[78%] w-auto"
-                      aria-hidden="true"
-                    >
-                      <defs>
-                        <linearGradient id="shellGrad" x1="0" y1="0" x2="1" y2="1">
-                          <stop offset="0%" stopColor="#27272e" />
-                          <stop offset="55%" stopColor="#141418" />
-                          <stop offset="100%" stopColor="#09090b" />
-                        </linearGradient>
-                        <linearGradient id="visorGrad" x1="0" y1="0" x2="1" y2="0.4">
-                          <stop offset="0%" stopColor="#ff4d29" stopOpacity="0.92" />
-                          <stop offset="48%" stopColor="#1e1b2e" stopOpacity="0.96" />
-                          <stop offset="100%" stopColor="#ff4d29" stopOpacity="0.85" />
-                        </linearGradient>
-                      </defs>
-                      {/* Helmet outer dome */}
-                      <path
-                        d="M180 34 C92 34, 40 105, 42 204 C44 282, 84 352, 148 372 L248 364 C296 346, 320 278, 318 196 C316 98, 268 34, 180 34 Z"
-                        fill="url(#shellGrad)"
-                        stroke="#3f3f46"
-                        strokeWidth="3"
-                      />
-                      {/* Top racing aero stripe */}
-                      <path d="M164 36 L196 36 L206 140 L154 140 Z" fill="#ff4d29" />
-                      {/* Chin guard */}
-                      <path
-                        d="M66 244 L294 240 C286 312, 240 356, 180 364 C116 362, 74 316, 66 244 Z"
-                        fill="#18181d"
-                        stroke="#2e2e36"
-                        strokeWidth="2"
-                      />
-                      {/* Visor viewport */}
-                      <path
-                        d="M64 156 C108 134, 252 134, 296 156 C302 192, 294 226, 276 238 C220 246, 140 246, 84 238 C66 226, 58 192, 64 156 Z"
-                        fill="url(#visorGrad)"
-                        stroke="#f4f2ed"
-                        strokeWidth="2"
-                      />
-                      {/* Visor specular glint */}
-                      <path
-                        d="M90 162 L152 156 L124 220 L82 214 Z"
-                        fill="#ffffff"
-                        opacity="0.18"
-                      />
-                      <text
-                        x="180"
-                        y="314"
-                        textAnchor="middle"
-                        fill="#9a978f"
-                        fontSize="12"
-                        fontFamily="IBM Plex Mono, monospace"
-                        letterSpacing="3"
+                  <svg
+                    viewBox="0 0 360 420"
+                    className="relative z-10 h-[82%] w-auto"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="landoShell" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stopColor="#26262e" />
+                        <stop offset="55%" stopColor="#141418" />
+                        <stop offset="100%" stopColor="#09090b" />
+                      </linearGradient>
+                      <linearGradient id="landoVisor" x1="0" y1="0" x2="1" y2="0.45">
+                        <stop offset="0%" stopColor="#d1ff00" stopOpacity="0.92" />
+                        <stop offset="46%" stopColor="#14181f" stopOpacity="0.96" />
+                        <stop offset="100%" stopColor="#d1ff00" stopOpacity="0.88" />
+                      </linearGradient>
+                      <pattern
+                        id="carbonWeave"
+                        width="8"
+                        height="8"
+                        patternUnits="userSpaceOnUse"
                       >
-                        GN // 007
-                      </text>
-                    </svg>
-                    <p className="mt-2 font-mono-tech text-[11px] text-[#9a978f]">
-                      Helmet placeholder active: supply <code className="text-[#ff4d29]">public/images/portrait/helmet.jpg</code> to replace visor overlay
-                    </p>
-                  </div>
-                )}
+                        <rect width="4" height="4" fill="#ffffff" fillOpacity="0.03" />
+                        <rect x="4" y="4" width="4" height="4" fill="#ffffff" fillOpacity="0.03" />
+                      </pattern>
+                    </defs>
+
+                    {/* Outer carbon helmet shell */}
+                    <path
+                      d="M180 32 C90 32, 38 104, 40 204 C42 284, 84 352, 148 372 L250 364 C298 346, 322 278, 320 196 C318 96, 270 32, 180 32 Z"
+                      fill="url(#landoShell)"
+                      stroke="#383842"
+                      strokeWidth="3"
+                    />
+                    <path
+                      d="M180 32 C90 32, 38 104, 40 204 C42 284, 84 352, 148 372 L250 364 C298 346, 322 278, 320 196 C318 96, 270 32, 180 32 Z"
+                      fill="url(#carbonWeave)"
+                    />
+
+                    {/* Signature Electric Volt-Lime top racing stripe & chevrons */}
+                    <path d="M162 34 L198 34 L208 136 L152 136 Z" fill="#d1ff00" />
+                    <path d="M52 140 L108 122 L92 148 L46 164 Z" fill="#d1ff00" opacity="0.92" />
+                    <path d="M308 140 L252 122 L268 148 L314 164 Z" fill="#d1ff00" opacity="0.92" />
+
+                    {/* Chin aero spoiler */}
+                    <path
+                      d="M64 244 L296 240 C288 312, 240 358, 180 366 C116 364, 72 316, 64 244 Z"
+                      fill="#141418"
+                      stroke="#2f2f38"
+                      strokeWidth="2"
+                    />
+                    <path d="M126 336 L234 336 L220 350 L140 350 Z" fill="#d1ff00" />
+
+                    {/* Iridescent dark + volt visor */}
+                    <path
+                      d="M62 154 C106 132, 254 132, 298 154 C304 192, 296 226, 278 238 C220 246, 140 246, 82 238 C64 226, 56 192, 62 154 Z"
+                      fill="url(#landoVisor)"
+                      stroke="#d1ff00"
+                      strokeWidth="2.2"
+                    />
+                    {/* Visor specular glint */}
+                    <path
+                      d="M88 160 L156 154 L126 220 L80 214 Z"
+                      fill="#ffffff"
+                      opacity="0.22"
+                    />
+                    {/* Visor tear-off posts */}
+                    <circle cx="80" cy="184" r="4" fill="#0e0e10" stroke="#d1ff00" strokeWidth="1.5" />
+                    <circle cx="280" cy="184" r="4" fill="#0e0e10" stroke="#d1ff00" strokeWidth="1.5" />
+
+                    <text
+                      x="180"
+                      y="302"
+                      textAnchor="middle"
+                      fill="#f4f2ed"
+                      fontSize="13"
+                      fontFamily="IBM Plex Mono, monospace"
+                      fontWeight="600"
+                      letterSpacing="3"
+                    >
+                      GN // 07
+                    </text>
+                    <text
+                      x="180"
+                      y="322"
+                      textAnchor="middle"
+                      fill="#9b9890"
+                      fontSize="10"
+                      fontFamily="IBM Plex Mono, monospace"
+                      letterSpacing="2"
+                    >
+                      OFF TRACK LENS
+                    </text>
+                  </svg>
+                </div>
               </div>
 
               {/* Clean circular lens border ring following cursor */}
               {lensPos && !revealAll && (
                 <div
-                  className="pointer-events-none absolute top-0 left-0 rounded-full border-2 border-[var(--accent)] shadow-[0_0_24px_rgba(255,77,41,0.35)]"
+                  className="pointer-events-none absolute top-0 left-0 rounded-full border-2 border-[#d1ff00] shadow-[0_0_28px_rgba(209,255,0,0.45)]"
                   style={{
                     width: radius * 2,
                     height: radius * 2,
@@ -181,14 +212,17 @@ export default function HelmetRevealSection() {
               )}
 
               {/* Bottom bar inside portrait */}
-              <div className="absolute right-3 bottom-3 left-3 flex items-center justify-between gap-2 bg-[var(--bg)]/90 px-3 py-2 border border-[var(--border)]">
-                <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+              <div
+                onMouseEnter={() => setLensPos(null)}
+                className="relative z-20 -mt-14 mx-3 flex items-center justify-between gap-2 border border-[#272730] bg-[#0e0e10]/95 px-3 py-2"
+              >
+                <span className="font-mono-tech text-[11px] text-[#9b9890]">
                   Move cursor or drag across visor to reveal
                 </span>
                 <button
                   type="button"
                   onClick={() => setRevealAll((r) => !r)}
-                  className="inline-flex min-h-[32px] items-center gap-1.5 rounded-sm bg-[var(--accent)] px-2.5 py-1 font-mono-tech text-[11px] font-semibold text-[var(--accent-ink)] cursor-pointer"
+                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-sm bg-[#d1ff00] px-3 py-1 font-mono-tech text-[11px] font-bold text-[#0e0e10] cursor-pointer"
                 >
                   {revealAll ? <EyeOff className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
                   <span>{revealAll ? 'Helmet on' : 'Reveal face'}</span>
@@ -199,37 +233,41 @@ export default function HelmetRevealSection() {
 
           {/* Right: Editorial Narrative & Second Real Photo */}
           <div className="lg:col-span-6 space-y-8">
-            <div className="space-y-4 text-base leading-relaxed text-[var(--ink)]">
+            <div className="space-y-4 text-base leading-relaxed text-[var(--paper-ink)]">
               {PERSONAL.story.map((p, idx) => (
-                <p key={idx} className={idx > 0 ? 'text-[var(--ink-muted)]' : 'font-medium'}>
+                <p key={idx} className={idx > 0 ? 'text-[var(--paper-muted)]' : 'font-semibold'}>
                   {p}
                 </p>
               ))}
             </div>
 
-            <div className="grid gap-4 border-y border-[var(--border)] py-5 sm:grid-cols-2">
+            <div className="grid gap-4 border-y border-[var(--paper-border)] py-5 sm:grid-cols-2">
               <div>
-                <div className="font-mono-tech text-[11px] text-[var(--accent)]">EDUCATION</div>
-                <div className="mt-1 text-sm font-bold text-[var(--ink)]">
+                <div className="font-mono-tech text-[11px] font-bold text-[var(--paper-ink)]">
+                  EDUCATION
+                </div>
+                <div className="mt-1 font-display text-xl font-bold uppercase text-[var(--paper-ink)]">
                   {PERSONAL.institution}
                 </div>
-                <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                <div className="mt-0.5 text-xs text-[var(--paper-muted)]">
                   B.Tech AI &amp; ML · {PERSONAL.degreeWindow}
                 </div>
               </div>
               <div>
-                <div className="font-mono-tech text-[11px] text-[var(--accent)]">COMMUNITY</div>
-                <div className="mt-1 text-sm font-bold text-[var(--ink)]">
+                <div className="font-mono-tech text-[11px] font-bold text-[var(--paper-ink)]">
+                  COMMUNITY
+                </div>
+                <div className="mt-1 font-display text-xl font-bold uppercase text-[var(--paper-ink)]">
                   AIML Coordinator, GDSC SIT
                 </div>
-                <div className="mt-0.5 text-xs text-[var(--ink-muted)]">
+                <div className="mt-0.5 text-xs text-[var(--paper-muted)]">
                   Student community role (2026 to Present)
                 </div>
               </div>
             </div>
 
-            <figure className="editorial-surface rounded-sm p-3">
-              <div className="aspect-[16/10] overflow-hidden bg-[var(--bg)]">
+            <figure className="paper-card rounded-sm p-3">
+              <div className="aspect-[16/10] overflow-hidden bg-[#0e0e10]">
                 <img
                   src={PERSONAL.media.codexPhotoPath}
                   alt="Ganesh Nair at Build With Codex workshop"
@@ -237,7 +275,7 @@ export default function HelmetRevealSection() {
                   className="h-full w-full object-cover object-center"
                 />
               </div>
-              <figcaption className="mt-2.5 flex items-center justify-between font-mono-tech text-xs text-[var(--ink-muted)]">
+              <figcaption className="mt-2.5 flex items-center justify-between font-mono-tech text-xs text-[var(--paper-muted)]">
                 <span>Build With Codex 2026 — Selected Participant</span>
                 <span>{PERSONAL.location}</span>
               </figcaption>

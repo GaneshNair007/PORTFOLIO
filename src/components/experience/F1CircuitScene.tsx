@@ -5,6 +5,7 @@ import { CIRCUIT_CHECKPOINTS } from '../../data/projects';
 
 interface F1CircuitSceneProps {
   scrollProgressRef: React.MutableRefObject<number>;
+  lapProgressRef: React.MutableRefObject<number>;
   pointerRef: React.MutableRefObject<{ x: number; y: number }>;
   isLightTheme: boolean;
   calmMode: boolean;
@@ -78,7 +79,7 @@ function createKerbTexture() {
   const ctx = canvas.getContext('2d');
   if (ctx) {
     for (let y = 0; y < 8; y++) {
-      ctx.fillStyle = y % 2 === 0 ? '#e11d48' : '#f4f2ed';
+      ctx.fillStyle = y % 2 === 0 ? '#d1ff00' : '#151519';
       ctx.fillRect(0, y * 32, 64, 32);
     }
   }
@@ -98,7 +99,7 @@ function createCheckeredTexture() {
     const size = 16;
     for (let y = 0; y < 4; y++) {
       for (let x = 0; x < 8; x++) {
-        ctx.fillStyle = (x + y) % 2 === 0 ? '#ffffff' : '#111113';
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#ffffff' : '#0e0e10';
         ctx.fillRect(x * size, y * size, size, size);
       }
     }
@@ -107,6 +108,98 @@ function createCheckeredTexture() {
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   return tex;
+}
+
+/**
+ * Lando Norris signature Carbon + Electric Volt-Lime (#D1FF00) 3D Racing Helmet
+ * Sculpted dome, contoured crown stripe, symmetric iridescent visor, chin aero, and rear spoiler.
+ */
+function HeroHelmet({ helmetRef }: { helmetRef: React.RefObject<THREE.Group | null> }) {
+  return (
+    <group ref={helmetRef} position={[0.55, 2.05, 19.0]} scale={0.86}>
+      {/* Main sculpted carbon dome */}
+      <mesh position={[0, 0.12, -0.02]} scale={[0.96, 1.0, 1.06]}>
+        <sphereGeometry args={[0.68, 40, 40]} />
+        <meshStandardMaterial color="#18181e" roughness={0.22} metalness={0.78} />
+      </mesh>
+
+      {/* Lower jaw & contoured chin bar */}
+      <mesh position={[0, -0.2, 0.14]} rotation={[0.14, 0, 0]} scale={[0.95, 1.0, 1.08]}>
+        <cylinderGeometry args={[0.63, 0.54, 0.44, 36]} />
+        <meshStandardMaterial color="#1f1f26" roughness={0.28} metalness={0.74} />
+      </mesh>
+
+      {/* Chin aero splitter */}
+      <mesh position={[0, -0.37, 0.52]} rotation={[0.12, 0, 0]}>
+        <boxGeometry args={[0.56, 0.06, 0.3]} />
+        <meshStandardMaterial color="#d1ff00" emissive="#d1ff00" emissiveIntensity={0.35} roughness={0.25} />
+      </mesh>
+
+      {/* Contoured Volt-Lime crown racing stripe hugging the dome */}
+      <mesh position={[0, 0.12, -0.02]} rotation={[0, Math.PI / 2, Math.PI * 0.15]}>
+        <torusGeometry args={[0.688, 0.042, 12, 36, Math.PI * 0.72]} />
+        <meshStandardMaterial
+          color="#d1ff00"
+          emissive="#d1ff00"
+          emissiveIntensity={0.45}
+          roughness={0.22}
+        />
+      </mesh>
+
+      {/* Side Volt-Lime aero cheek chevrons */}
+      <mesh position={[-0.64, 0.08, -0.02]} rotation={[0.12, 0, 0.18]}>
+        <boxGeometry args={[0.045, 0.16, 0.62]} />
+        <meshStandardMaterial color="#d1ff00" emissive="#d1ff00" emissiveIntensity={0.38} />
+      </mesh>
+      <mesh position={[0.64, 0.08, -0.02]} rotation={[0.12, 0, -0.18]}>
+        <boxGeometry args={[0.045, 0.16, 0.62]} />
+        <meshStandardMaterial color="#d1ff00" emissive="#d1ff00" emissiveIntensity={0.38} />
+      </mesh>
+
+      {/* Symmetric Iridescent Volt-Tinted Visor Shield */}
+      <mesh position={[0, 0.04, 0.18]} rotation={[0.05, 0, 0]}>
+        <cylinderGeometry args={[0.695, 0.675, 0.31, 40, 1, true, -Math.PI * 0.37, Math.PI * 0.74]} />
+        <meshStandardMaterial
+          color="#2b3806"
+          emissive="#789900"
+          emissiveIntensity={0.48}
+          roughness={0.07}
+          metalness={0.95}
+          side={THREE.DoubleSide}
+        />
+      </mesh>
+
+      {/* Symmetric Volt-Lime visor brow & bottom trim */}
+      <mesh position={[0, 0.2, 0.18]} rotation={[Math.PI / 2, 0, Math.PI / 2 - Math.PI * 0.37]}>
+        <torusGeometry args={[0.698, 0.018, 10, 32, Math.PI * 0.74]} />
+        <meshStandardMaterial color="#d1ff00" emissive="#d1ff00" emissiveIntensity={0.6} />
+      </mesh>
+      <mesh position={[0, -0.11, 0.17]} rotation={[Math.PI / 2, 0, Math.PI / 2 - Math.PI * 0.35]}>
+        <torusGeometry args={[0.68, 0.014, 10, 32, Math.PI * 0.7]} />
+        <meshStandardMaterial color="#d1ff00" emissive="#d1ff00" emissiveIntensity={0.45} />
+      </mesh>
+
+      {/* Visor pivot bolts */}
+      <mesh position={[-0.63, 0.05, 0.38]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.045, 0.045, 0.04, 16]} />
+        <meshStandardMaterial color="#d1ff00" metalness={0.6} roughness={0.25} />
+      </mesh>
+      <mesh position={[0.63, 0.05, 0.38]} rotation={[0, 0, Math.PI / 2]}>
+        <cylinderGeometry args={[0.045, 0.045, 0.04, 16]} />
+        <meshStandardMaterial color="#d1ff00" metalness={0.6} roughness={0.25} />
+      </mesh>
+
+      {/* Rear aerodynamic helmet wing */}
+      <mesh position={[0, 0.38, -0.66]} rotation={[-0.36, 0, 0]}>
+        <boxGeometry args={[0.78, 0.06, 0.32]} />
+        <meshStandardMaterial color="#141418" roughness={0.22} metalness={0.82} />
+      </mesh>
+      <mesh position={[0, 0.42, -0.78]} rotation={[-0.36, 0, 0]}>
+        <boxGeometry args={[0.76, 0.022, 0.05]} />
+        <meshStandardMaterial color="#d1ff00" emissive="#d1ff00" emissiveIntensity={0.55} />
+      </mesh>
+    </group>
+  );
 }
 
 function F1Car({
@@ -123,59 +216,65 @@ function F1Car({
       {/* Floor plank */}
       <mesh position={[0, 0.14, 0]}>
         <boxGeometry args={[0.92, 0.05, 2.75]} />
-        <meshStandardMaterial color="#18181b" roughness={0.5} metalness={0.4} />
+        <meshStandardMaterial color="#141418" roughness={0.5} metalness={0.4} />
       </mesh>
 
-      {/* Main sculpted chassis */}
+      {/* Main carbon chassis */}
       <mesh position={[0, 0.28, -0.05]}>
         <boxGeometry args={[0.46, 0.24, 2.35]} />
-        <meshStandardMaterial color="#e11d1d" roughness={0.25} metalness={0.65} />
+        <meshStandardMaterial color="#18181d" roughness={0.25} metalness={0.75} />
+      </mesh>
+
+      {/* Signature Volt-Lime top spine */}
+      <mesh position={[0, 0.41, 0.15]}>
+        <boxGeometry args={[0.16, 0.03, 1.55]} />
+        <meshStandardMaterial color="#d1ff00" emissive="#d1ff00" emissiveIntensity={0.35} />
       </mesh>
 
       {/* Tapered nosecone */}
       <mesh position={[0, 0.24, 1.32]} rotation={[0.12, 0, 0]}>
         <boxGeometry args={[0.3, 0.16, 0.85]} />
-        <meshStandardMaterial color="#e11d1d" roughness={0.25} metalness={0.7} />
+        <meshStandardMaterial color="#18181d" roughness={0.25} metalness={0.75} />
       </mesh>
 
       {/* Front wing */}
       <mesh position={[0, 0.14, 1.66]}>
         <boxGeometry args={[1.38, 0.04, 0.36]} />
-        <meshStandardMaterial color="#141418" roughness={0.3} metalness={0.6} />
+        <meshStandardMaterial color="#111115" roughness={0.3} metalness={0.6} />
       </mesh>
       <mesh position={[-0.68, 0.2, 1.66]}>
         <boxGeometry args={[0.04, 0.14, 0.36]} />
-        <meshStandardMaterial color={accentHex} emissive={accentHex} emissiveIntensity={0.4} />
+        <meshStandardMaterial color={accentHex} emissive={accentHex} emissiveIntensity={0.55} />
       </mesh>
       <mesh position={[0.68, 0.2, 1.66]}>
         <boxGeometry args={[0.04, 0.14, 0.36]} />
-        <meshStandardMaterial color={accentHex} emissive={accentHex} emissiveIntensity={0.4} />
+        <meshStandardMaterial color={accentHex} emissive={accentHex} emissiveIntensity={0.55} />
       </mesh>
 
-      {/* Sidepods */}
+      {/* Sidepods with volt accent */}
       <mesh position={[-0.36, 0.26, -0.15]}>
         <boxGeometry args={[0.28, 0.2, 1.15]} />
-        <meshStandardMaterial color="#1f1f26" roughness={0.35} metalness={0.55} />
+        <meshStandardMaterial color="#23232b" roughness={0.35} metalness={0.55} />
       </mesh>
       <mesh position={[0.36, 0.26, -0.15]}>
         <boxGeometry args={[0.28, 0.2, 1.15]} />
-        <meshStandardMaterial color="#1f1f26" roughness={0.35} metalness={0.55} />
+        <meshStandardMaterial color="#23232b" roughness={0.35} metalness={0.55} />
       </mesh>
 
       {/* Halo & Airbox */}
       <mesh position={[0, 0.48, -0.25]}>
         <boxGeometry args={[0.22, 0.22, 0.65]} />
-        <meshStandardMaterial color="#e11d1d" roughness={0.3} metalness={0.6} />
+        <meshStandardMaterial color="#d1ff00" roughness={0.3} metalness={0.4} />
       </mesh>
       <mesh position={[0, 0.44, 0.22]} rotation={[Math.PI / 2, 0, 0]}>
         <torusGeometry args={[0.18, 0.025, 8, 20, Math.PI]} />
         <meshStandardMaterial color="#27272a" roughness={0.3} metalness={0.8} />
       </mesh>
 
-      {/* Driver helmet inside cockpit */}
+      {/* Driver Volt Helmet inside cockpit */}
       <mesh position={[0, 0.44, 0.08]}>
         <sphereGeometry args={[0.11, 16, 16]} />
-        <meshStandardMaterial color="#f4f2ed" roughness={0.15} metalness={0.8} />
+        <meshStandardMaterial color="#d1ff00" emissive="#d1ff00" emissiveIntensity={0.25} roughness={0.18} />
       </mesh>
 
       {/* Rear DRS Wing */}
@@ -185,11 +284,11 @@ function F1Car({
       </mesh>
       <mesh position={[-0.46, 0.45, -1.26]}>
         <boxGeometry args={[0.04, 0.42, 0.3]} />
-        <meshStandardMaterial color="#e11d1d" roughness={0.3} />
+        <meshStandardMaterial color="#d1ff00" roughness={0.3} />
       </mesh>
       <mesh position={[0.46, 0.45, -1.26]}>
         <boxGeometry args={[0.04, 0.42, 0.3]} />
-        <meshStandardMaterial color="#e11d1d" roughness={0.3} />
+        <meshStandardMaterial color="#d1ff00" roughness={0.3} />
       </mesh>
 
       {/* Rear rain / energy LED */}
@@ -223,14 +322,17 @@ function F1Car({
 
 function CircuitRig({
   scrollProgressRef,
+  lapProgressRef,
   pointerRef,
   isLightTheme,
   calmMode,
   activeAccentHex,
 }: F1CircuitSceneProps) {
   const carRef = useRef<THREE.Group | null>(null);
+  const helmetRef = useRef<THREE.Group | null>(null);
   const wheelRefs = useRef<Array<THREE.Mesh | null>>([null, null, null, null]);
   const smoothProgressRef = useRef(0);
+  const elapsedRef = useRef(0);
   const { camera } = useThree();
 
   const { curve, roadGeo, leftKerbGeo, rightKerbGeo, centerLineGeo, kerbTex, checkerTex } =
@@ -262,10 +364,27 @@ function CircuitRig({
   const startPos = useMemo(() => curve.getPointAt(0.01), [curve]);
   const finishPos = useMemo(() => curve.getPointAt(0.985), [curve]);
 
-  useFrame((_, delta) => {
+  useFrame((_state, delta) => {
+    elapsedRef.current += Math.min(delta, 0.05);
+    const time = elapsedRef.current;
     const rawScroll = scrollProgressRef.current;
-    // Act 01 spans 0.00 -> 0.56 of total page scroll; Act 02 lifts camera into editorial fade
-    const targetTrack = THREE.MathUtils.clamp(rawScroll / 0.56, 0, 1);
+    const lapTarget = lapProgressRef.current;
+
+    // Interactive 3D Hero Helmet floats cleanly at top of page and lifts smoothly as user enters Act 01
+    const helmetLift = THREE.MathUtils.smoothstep(rawScroll, 0.015, 0.09);
+    if (helmetRef.current) {
+      helmetRef.current.visible = helmetLift < 0.99;
+      helmetRef.current.position.y =
+        2.05 + Math.sin(time * 1.35) * 0.07 + helmetLift * 6.0;
+      helmetRef.current.rotation.y =
+        -0.32 + pointerRef.current.x * 0.48 + Math.sin(time * 0.55) * 0.07;
+      helmetRef.current.rotation.x = 0.06 - pointerRef.current.y * 0.22;
+      const s = Math.max(0.01, 0.86 * (1 - helmetLift * 0.55));
+      helmetRef.current.scale.setScalar(s);
+    }
+
+    // Track car along the full circuit across Act 01 (#work Turns 01..07 -> Finish)
+    const targetTrack = THREE.MathUtils.clamp(lapTarget, 0, 1);
     const prevProgress = smoothProgressRef.current;
     smoothProgressRef.current = THREE.MathUtils.lerp(
       prevProgress,
@@ -283,16 +402,23 @@ function CircuitRig({
       carRef.current.lookAt(lookTarget);
     }
 
-    // Spin wheels proportionally to forward/reverse scroll speed
     const velocity = (smoothProgressRef.current - prevProgress) * 140;
     for (const w of wheelRefs.current) {
       if (w) w.rotation.x += velocity + delta * 0.25;
     }
 
-    // Follow camera during Act 01 -> smoothly pull high & back in Act 02
-    const editorialLift = THREE.MathUtils.smoothstep(rawScroll, 0.54, 0.72);
+    // Hero camera frames the floating 3D Helmet -> smoothly swoops into F1 Chase Cam
+    const heroBlend = THREE.MathUtils.smoothstep(rawScroll, 0.012, 0.085);
+    const editorialLift = THREE.MathUtils.smoothstep(lapTarget, 0.95, 1.0) * THREE.MathUtils.smoothstep(rawScroll, 0.38, 0.52);
     const up = new THREE.Vector3(0, 1, 0);
     const side = new THREE.Vector3().crossVectors(tangent, up).normalize();
+
+    const heroCamPos = new THREE.Vector3(
+      -0.1 + pointerRef.current.x * 0.35,
+      2.22 - pointerRef.current.y * 0.18,
+      25.4
+    );
+    const heroLookTarget = new THREE.Vector3(0.42, 2.02, 19.0);
 
     const chaseCam = pos
       .clone()
@@ -305,13 +431,15 @@ function CircuitRig({
       .addScaledVector(tangent, -12.0)
       .add(new THREE.Vector3(0, 16.0, 0));
 
-    const desiredCamPos = chaseCam.lerp(highAerialCam, editorialLift);
-    camera.position.lerp(desiredCamPos, 0.07);
+    const trackCamPos = chaseCam.lerp(highAerialCam, editorialLift);
+    const desiredCamPos = heroCamPos.lerp(trackCamPos, heroBlend);
+    camera.position.lerp(desiredCamPos, 0.09);
 
-    const desiredLook = pos
+    const trackLook = pos
       .clone()
       .addScaledVector(tangent, 3.6)
       .add(new THREE.Vector3(0, 0.45 + editorialLift * 2.5, 0));
+    const desiredLook = heroLookTarget.lerp(trackLook, heroBlend);
     camera.lookAt(desiredLook);
   });
 
@@ -319,43 +447,45 @@ function CircuitRig({
     <>
       <fog
         attach="fog"
-        args={[isLightTheme ? '#f4f2ed' : '#0b0b0d', 18, 62]}
+        args={[isLightTheme ? '#f4f2ed' : '#0e0e10', 18, 64]}
       />
-      <ambientLight intensity={isLightTheme ? 1.15 : 0.75} />
-      <directionalLight position={[18, 28, 12]} intensity={1.8} color="#fff7ed" />
-      <pointLight position={[0, 10, 0]} intensity={1.2} color={activeAccentHex} />
+      <ambientLight intensity={isLightTheme ? 1.1 : 0.72} />
+      <directionalLight position={[18, 28, 16]} intensity={2.1} color="#fffbe8" />
+      <pointLight position={[2.2, 4.2, 22.5]} intensity={2.2} color="#d1ff00" />
+      <pointLight position={[-2.5, 2.5, 21.0]} intensity={1.1} color="#ffffff" />
+      <pointLight position={[0, 10, 0]} intensity={1.1} color={activeAccentHex} />
 
       {/* Ground plane */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]}>
         <planeGeometry args={[180, 180]} />
         <meshStandardMaterial
-          color={isLightTheme ? '#e4dfd5' : '#09090b'}
+          color={isLightTheme ? '#e4dfd5' : '#0a0a0c'}
           roughness={0.95}
         />
       </mesh>
 
-      {/* Subtle motorsport grid */}
+      {/* Motorsport grid */}
       <gridHelper
-        args={[140, 48, isLightTheme ? '#cfc9bc' : '#1f1f27', isLightTheme ? '#d9d4c9' : '#141419']}
+        args={[140, 48, isLightTheme ? '#cfc9bc' : '#24242c', isLightTheme ? '#d9d4c9' : '#15151a']}
         position={[0, -0.03, 0]}
       />
 
       {/* Asphalt Circuit Ribbon */}
       <mesh geometry={roadGeo}>
-        <meshStandardMaterial color="#1f2026" roughness={0.85} metalness={0.12} />
+        <meshStandardMaterial color="#1d1e24" roughness={0.85} metalness={0.12} />
       </mesh>
 
-      {/* Red-and-white Racing Kerbs */}
+      {/* Volt-Lime & Obsidian Racing Kerbs */}
       <mesh geometry={leftKerbGeo}>
-        <meshStandardMaterial map={kerbTex} roughness={0.6} />
+        <meshStandardMaterial map={kerbTex} roughness={0.55} />
       </mesh>
       <mesh geometry={rightKerbGeo}>
-        <meshStandardMaterial map={kerbTex} roughness={0.6} />
+        <meshStandardMaterial map={kerbTex} roughness={0.55} />
       </mesh>
 
       {/* Center racing guide line */}
       <mesh geometry={centerLineGeo}>
-        <meshBasicMaterial color="#e4e4e7" transparent opacity={0.22} />
+        <meshBasicMaterial color="#d1ff00" transparent opacity={0.28} />
       </mesh>
 
       {/* Start Grid Arch */}
@@ -372,11 +502,10 @@ function CircuitRig({
           <boxGeometry args={[4.4, 0.42, 0.25]} />
           <meshStandardMaterial color="#111115" />
         </mesh>
-        {/* 5 F1 start gantry lights */}
         {[-1.2, -0.6, 0, 0.6, 1.2].map((lx, i) => (
           <mesh key={i} position={[lx, 2.9, 0.15]}>
             <sphereGeometry args={[0.09, 12, 12]} />
-            <meshBasicMaterial color="#ff2e17" />
+            <meshBasicMaterial color="#d1ff00" />
           </mesh>
         ))}
       </group>
@@ -401,7 +530,10 @@ function CircuitRig({
         </group>
       ))}
 
-      {/* Single-Seater F1 Car */}
+      {/* Interactive Hero 3D Helmet */}
+      <HeroHelmet helmetRef={helmetRef} />
+
+      {/* Single-Seater Carbon-Volt F1 Car */}
       <F1Car carRef={carRef} wheelRefs={wheelRefs} accentHex={activeAccentHex} />
     </>
   );
@@ -411,18 +543,18 @@ export default function F1CircuitScene(props: F1CircuitSceneProps) {
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
       <Canvas
-        dpr={[1, 1.6]}
-        camera={{ position: [0, 3.2, 24], fov: 48, near: 0.2, far: 140 }}
+        dpr={[1, 1.5]}
+        camera={{ position: [-0.1, 2.22, 25.4], fov: 46, near: 0.2, far: 140 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
         <CircuitRig {...props} />
       </Canvas>
-      {/* Contrast scrim so HTML typography remains Google-clear over the track */}
       <div
         className="pointer-events-none absolute inset-0"
         style={{
-          background:
-            'linear-gradient(180deg, color-mix(in srgb, var(--bg) 72%, transparent) 0%, color-mix(in srgb, var(--bg) 42%, transparent) 45%, color-mix(in srgb, var(--bg) 82%, transparent) 100%)',
+          background: props.isLightTheme
+            ? 'linear-gradient(180deg, rgba(244, 242, 237, 0.72) 0%, rgba(244, 242, 237, 0.45) 48%, rgba(244, 242, 237, 0.85) 100%)'
+            : 'linear-gradient(180deg, rgba(14, 14, 16, 0.48) 0%, rgba(14, 14, 16, 0.28) 48%, rgba(14, 14, 16, 0.76) 100%)',
         }}
       />
     </div>

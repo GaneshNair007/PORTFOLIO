@@ -32,9 +32,9 @@ export default function FinishLineSection({ onOpenResume }: FinishLineSectionPro
   };
 
   return (
-    <section id="contact" className="relative z-10 pt-16 pb-24">
+    <section id="contact" className="relative z-10 bg-[var(--bg)] pt-16 pb-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        {/* Restrained Checkered Finish Line Divider */}
+        {/* Checkered Finish Line Divider */}
         <div
           className="mb-10 h-3 w-full border border-[var(--border)] opacity-85"
           style={{
@@ -48,18 +48,18 @@ export default function FinishLineSection({ onOpenResume }: FinishLineSectionPro
         <div className="editorial-surface rounded-sm p-6 sm:p-12">
           <div className="grid gap-12 lg:grid-cols-12">
             <div className="lg:col-span-7">
-              <p className="font-mono-tech text-xs text-[var(--accent)]">
+              <p className="font-mono-tech text-xs font-semibold text-[var(--accent)]">
                 ACT 03 · THE FINISH LINE
               </p>
 
-              <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight text-[var(--ink)] sm:text-6xl">
+              <h2 className="mt-3 font-display text-5xl font-extrabold uppercase tracking-tight text-[var(--ink)] sm:text-7xl">
                 {PERSONAL.name.toUpperCase()}
               </h2>
               <p className="mt-2 font-mono-tech text-xs text-[var(--ink-muted)] sm:text-sm">
                 {PERSONAL.headlineTitle.toUpperCase()} · B.TECH ARTIFICIAL INTELLIGENCE &amp; MACHINE LEARNING
               </p>
 
-              <p className="mt-5 font-display text-xl font-bold text-[var(--accent)] sm:text-2xl">
+              <p className="mt-6 font-display text-2xl font-extrabold uppercase text-[var(--accent)] sm:text-3xl">
                 {PERSONAL.closingStatement}
               </p>
 
@@ -69,7 +69,7 @@ export default function FinishLineSection({ onOpenResume }: FinishLineSectionPro
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="OPEN"
-                  className="inline-flex min-h-[46px] items-center gap-2.5 rounded-sm bg-[var(--accent)] px-5 py-2.5 text-sm font-bold text-[var(--accent-ink)] transition-opacity hover:opacity-90"
+                  className="inline-flex min-h-[46px] items-center gap-2.5 rounded-sm bg-[#d1ff00] px-5 py-2.5 font-mono-tech text-xs font-bold uppercase text-[#0e0e10] transition-opacity hover:opacity-90"
                 >
                   <LinkedinIcon className="h-4 w-4" />
                   <span>LinkedIn: {PERSONAL.linkedinLabel}</span>
@@ -81,7 +81,7 @@ export default function FinishLineSection({ onOpenResume }: FinishLineSectionPro
                   target="_blank"
                   rel="noopener noreferrer"
                   data-cursor="OPEN"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--ink)]"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 font-mono-tech text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)]"
                 >
                   <GithubIcon className="h-4 w-4" />
                   <span>{PERSONAL.githubHandle}</span>
@@ -90,7 +90,7 @@ export default function FinishLineSection({ onOpenResume }: FinishLineSectionPro
                 <button
                   type="button"
                   onClick={onOpenResume}
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 text-sm font-medium text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-4 py-2.5 font-mono-tech text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer"
                 >
                   <FileText className="h-4 w-4 text-[var(--accent)]" />
                   <span>Resume / PDF</span>
@@ -108,7 +108,7 @@ export default function FinishLineSection({ onOpenResume }: FinishLineSectionPro
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono-tech text-xs text-[var(--ink)] hover:border-[var(--ink)] cursor-pointer"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3 py-2 font-mono-tech text-xs text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer"
                 >
                   {copied ? (
                     <>
@@ -154,7 +154,7 @@ export default function FinishLineSection({ onOpenResume }: FinishLineSectionPro
               </div>
               <button
                 type="submit"
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-sm bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-ink)] hover:opacity-90 cursor-pointer"
+                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-sm bg-[#d1ff00] px-5 py-3 font-mono-tech text-xs font-bold uppercase text-[#0e0e10] hover:opacity-90 cursor-pointer"
               >
                 <Send className="h-4 w-4" />
                 <span>Open email draft</span>
@@ -165,7 +165,7 @@ export default function FinishLineSection({ onOpenResume }: FinishLineSectionPro
 
         <footer className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border)] pt-6 pb-8 font-mono-tech text-xs text-[var(--ink-muted)]">
           <span>
-            {PERSONAL.name} · {PERSONAL.linkedinConnectionsSnapshot}
+            GN07 · {PERSONAL.name} · {PERSONAL.linkedinConnectionsSnapshot}
           </span>
           <span>
             {PERSONAL.institution} · {PERSONAL.location}

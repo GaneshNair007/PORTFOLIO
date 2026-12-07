@@ -1,18 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#04060d" />
-  <rect x="2" y="2" width="60" height="60" rx="14" stroke="url(#g)" stroke-width="2" />
+  <rect width="64" height="64" rx="12" fill="#0E0E10" />
+  <rect x="2" y="2" width="60" height="60" rx="10" stroke="#D1FF00" stroke-width="2.5" />
   <path
-    d="M32 14L47 23V41L32 50L17 41V23L32 14Z"
-    stroke="url(#g)"
-    stroke-width="2.5"
-    stroke-linejoin="round"
+    d="M16 44L24 20H32L24 44H16ZM33 44L41 20H49L41 44H33Z"
+    fill="#D1FF00"
   />
-  <circle cx="32" cy="32" r="6" fill="#38BDF8" />
-  <defs>
-    <linearGradient id="g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#38BDF8" />
-      <stop offset="0.5" stop-color="#8B5CF6" />
-      <stop offset="1" stop-color="#10B981" />
-    </linearGradient>
-  </defs>
+  <circle cx="48" cy="17" r="3.5" fill="#F4F2ED" />
 </svg>

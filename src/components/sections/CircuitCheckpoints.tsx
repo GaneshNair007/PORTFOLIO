@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ExternalLink, ArrowUpRight, Award } from 'lucide-react';
 import { GithubIcon } from '../ui/BrandIcons';
@@ -12,19 +13,48 @@ export default function CircuitCheckpoints({
   onSelectProject,
   onActiveAccent,
 }: CircuitCheckpointsProps) {
+  const [activeTurnId, setActiveTurnId] = useState(CIRCUIT_CHECKPOINTS[0]?.id ?? '');
+
   return (
     <section id="work" className="relative z-10 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="mb-12 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-6">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border)] pb-6">
           <div>
-            <p className="font-mono-tech text-xs text-[var(--accent)]">ACT 01 · CIRCUIT CHECKPOINTS</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--ink)] sm:text-5xl">
+            <p className="font-mono-tech text-xs font-semibold text-[var(--accent)]">
+              ACT 01 · ON TRACK · CIRCUIT CHECKPOINTS
+            </p>
+            <h2 className="mt-2 font-display text-4xl font-extrabold uppercase tracking-tight text-[var(--ink)] sm:text-6xl">
               Turns 01 to 07 along the track
             </h2>
           </div>
           <p className="max-w-md text-sm text-[var(--ink-muted)]">
-            As you scroll, the car tracks the circuit corners. Each checkpoint reveals a project, its scope, and what is verified.
+            Scroll to drive the Carbon-Volt F1 car through each corner, or jump straight to a sector checkpoint below.
           </p>
+        </div>
+
+        {/* Interactive Sector Jump Strip (Lando Telemetry Bar) */}
+        <div className="mb-12 flex flex-wrap gap-2">
+          {CIRCUIT_CHECKPOINTS.map((cp) => {
+            const isActive = activeTurnId === cp.id;
+            return (
+              <a
+                key={cp.id}
+                href={`#checkpoint-${cp.id}`}
+                onClick={() => {
+                  setActiveTurnId(cp.id);
+                  onActiveAccent(cp.accentHex);
+                }}
+                className={`inline-flex min-h-[38px] items-center gap-2 rounded-sm border px-3 py-1.5 font-mono-tech text-xs transition-colors ${
+                  isActive
+                    ? 'border-[#d1ff00] bg-[#d1ff00] font-bold text-[#0e0e10]'
+                    : 'border-[var(--border)] bg-[var(--surface)]/90 text-[var(--ink-muted)] hover:border-[#d1ff00] hover:text-[var(--ink)]'
+                }`}
+              >
+                <span>{cp.turnLabel}</span>
+                <span className="hidden sm:inline opacity-80">· {cp.title.split(' (')[0]}</span>
+              </a>
+            );
+          })}
         </div>
 
         <div className="space-y-14 sm:space-y-20">
@@ -36,14 +66,21 @@ export default function CircuitCheckpoints({
 
             return (
               <motion.article
+                id={`checkpoint-${cp.id}`}
                 key={cp.id}
                 initial={{ opacity: 0, y: 26 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.45 }}
-                onViewportEnter={() => onActiveAccent(cp.accentHex)}
-                onMouseEnter={() => onActiveAccent(cp.accentHex)}
-                className={`grid gap-6 lg:grid-cols-12 ${alignRight ? '' : ''}`}
+                onViewportEnter={() => {
+                  setActiveTurnId(cp.id);
+                  onActiveAccent(cp.accentHex);
+                }}
+                onMouseEnter={() => {
+                  setActiveTurnId(cp.id);
+                  onActiveAccent(cp.accentHex);
+                }}
+                className="grid gap-6 lg:grid-cols-12 scroll-mt-24"
               >
                 {/* Spacer column so the 3D F1 car remains clearly visible on the opposite side */}
                 {alignRight && <div className="hidden lg:block lg:col-span-4" />}
@@ -55,15 +92,17 @@ export default function CircuitCheckpoints({
                       : isTelemetry
                         ? 'lg:col-span-9'
                         : 'lg:col-span-8'
-                  } editorial-surface rounded-sm p-6 sm:p-8`}
+                  } editorial-surface rounded-sm p-6 backdrop-blur-md sm:p-8 transition-colors hover:border-[var(--accent)]/60`}
                   style={{ borderTopWidth: '3px', borderTopColor: cp.accentHex }}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
                     <div className="flex flex-wrap items-center gap-3 font-mono-tech text-xs">
-                      <span className="font-bold" style={{ color: cp.accentHex }}>
+                      <span
+                        className="rounded-sm px-2 py-0.5 font-bold text-[#0e0e10]"
+                        style={{ backgroundColor: '#d1ff00' }}
+                      >
                         {cp.turnLabel}
                       </span>
-                      <span className="text-[var(--ink-muted)]">/</span>
                       <span className="text-[var(--ink)]">{cp.category}</span>
                       <span className="text-[var(--ink-muted)]">/</span>
                       <span className="text-[var(--ink-muted)]">{cp.status}</span>
@@ -75,7 +114,7 @@ export default function CircuitCheckpoints({
 
                   <div className={`mt-5 grid gap-6 ${isSplit ? 'lg:grid-cols-12' : ''}`}>
                     <div className={isSplit ? 'lg:col-span-7' : ''}>
-                      <h3 className="font-display text-2xl font-bold text-[var(--ink)] sm:text-3xl">
+                      <h3 className="font-display text-3xl font-extrabold uppercase text-[var(--ink)] sm:text-4xl">
                         {cp.title}
                       </h3>
                       <p className="mt-1 text-sm font-medium text-[var(--ink-muted)]">
@@ -83,7 +122,7 @@ export default function CircuitCheckpoints({
                       </p>
 
                       {cp.recognition && (
-                        <div className="mt-4 inline-flex items-start gap-2 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3 py-2 text-xs text-[var(--ink)]">
+                        <div className="mt-4 inline-flex items-start gap-2 rounded-sm border border-[var(--accent)]/35 bg-[var(--accent)]/10 px-3 py-2 text-xs text-[var(--ink)]">
                           <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent)]" />
                           <span>{cp.recognition}</span>
                         </div>
@@ -102,16 +141,20 @@ export default function CircuitCheckpoints({
                       }`}
                     >
                       <div>
-                        <div className="font-mono-tech text-[11px] text-[var(--ink-muted)]">PROBLEM</div>
+                        <div className="font-mono-tech text-[11px] font-semibold text-[var(--accent)]">PROBLEM</div>
                         <p className="mt-1 text-xs leading-relaxed text-[var(--ink)]">{cp.problem}</p>
                       </div>
                       <div>
-                        <div className="font-mono-tech text-[11px] text-[var(--ink-muted)]">CONTRIBUTION</div>
+                        <div className="font-mono-tech text-[11px] font-semibold text-[var(--accent)]">CONTRIBUTION</div>
                         <p className="mt-1 text-xs leading-relaxed text-[var(--ink)]">{cp.contribution}</p>
                       </div>
                       <div>
-                        <div className="font-mono-tech text-[11px] text-[var(--ink-muted)]">VERIFIED SCOPE &amp; METRICS</div>
-                        <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">{cp.evidenceNote}</p>
+                        <div className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                          VERIFIED SCOPE &amp; METRICS
+                        </div>
+                        <p className="mt-1 text-xs leading-relaxed text-[var(--ink-muted)]">
+                          {cp.evidenceNote}
+                        </p>
                       </div>
                     </div>
                   </div>
@@ -134,7 +177,7 @@ export default function CircuitCheckpoints({
                         target="_blank"
                         rel="noopener noreferrer"
                         data-cursor="OPEN"
-                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-mono-tech text-xs text-[var(--ink)] hover:border-[var(--ink)]"
+                        className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--bg)] px-3 py-1.5 font-mono-tech text-xs text-[var(--ink)] hover:border-[var(--accent)]"
                       >
                         <GithubIcon className="h-3.5 w-3.5" />
                         <span>GitHub</span>
@@ -146,7 +189,7 @@ export default function CircuitCheckpoints({
                           target="_blank"
                           rel="noopener noreferrer"
                           data-cursor="OPEN"
-                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm bg-[var(--accent)] px-3 py-1.5 font-mono-tech text-xs font-semibold text-[var(--accent-ink)]"
+                          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-sm bg-[#d1ff00] px-3 py-1.5 font-mono-tech text-xs font-bold text-[#0e0e10]"
                         >
                           <ExternalLink className="h-3.5 w-3.5" />
                           <span>Live Demo</span>

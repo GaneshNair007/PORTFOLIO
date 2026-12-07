@@ -23,8 +23,6 @@ export const PERSONAL = {
     "Off the keyboard, I coordinate AIML community sessions at GDSC SIT, compete in national and online hackathons, and keep pushing new experiments through the garage."
   ],
   media: {
-    helmetPlaceholderSvg: true,
-    helmetCustomPath: '/images/portrait/helmet.jpg',
     facePath: '/images/portrait/ganesh-ieee-trophy.jpg',
     codexPhotoPath: '/images/portrait/ganesh-build-codex.jpg',
     ieeePhotoPath: '/images/portrait/ganesh-ieee-trophy.jpg',

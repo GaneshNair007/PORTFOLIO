@@ -1,13 +1,16 @@
-export default function HeroFallback2D() {
+export default function HeroFallback2D({ isLightTheme = false }: { isLightTheme?: boolean }) {
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+    <div
+      className={`pointer-events-none fixed inset-0 z-0 overflow-hidden ${
+        isLightTheme ? 'lando-topo-paper' : 'lando-topo-dark'
+      }`}
+      aria-hidden="true"
+    >
       <div
-        className="absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            'linear-gradient(to right, currentColor 1px, transparent 1px), linear-gradient(to bottom, currentColor 1px, transparent 1px)',
-          backgroundSize: '64px 64px',
-        }}
+        className={`absolute -right-24 top-20 h-[480px] w-[480px] rounded-full blur-3xl ${
+          isLightTheme ? 'opacity-[0.14]' : 'opacity-[0.09]'
+        }`}
+        style={{ background: 'radial-gradient(circle, #d1ff00 0%, transparent 70%)' }}
       />
     </div>
   );

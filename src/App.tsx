@@ -28,13 +28,16 @@ export default function App() {
 
   const [isLightTheme, setIsLightTheme] = useState(false);
   const [calmMode, setCalmMode] = useState(false);
-  const [activeAccentHex, setActiveAccentHex] = useState('#ff4d29');
+  const [activeAccentHex, setActiveAccentHex] = useState('#d1ff00');
   const [scrollPct, setScrollPct] = useState(0);
+  const [lapPct, setLapPct] = useState(0);
+  const [isOffTrack, setIsOffTrack] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectEntry | null>(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
 
   const scrollProgressRef = useRef(0);
+  const lapProgressRef = useRef(0);
   const pointerRef = useRef({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -78,6 +81,22 @@ export default function App() {
       const pct = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
       scrollProgressRef.current = pct;
       setScrollPct(pct);
+
+      const workEl = document.getElementById('work');
+      if (workEl) {
+        const workStart = Math.max(workEl.offsetTop - window.innerHeight * 0.45, 1);
+        const workEnd = Math.max(workEl.offsetTop + workEl.offsetHeight - window.innerHeight * 0.55, workStart + 1);
+        const lap = Math.min(Math.max((window.scrollY - workStart) / (workEnd - workStart), 0), 1);
+        lapProgressRef.current = lap;
+        setLapPct(Math.round(lap * 100));
+      }
+
+      const aboutEl = document.getElementById('about');
+      if (aboutEl) {
+        setIsOffTrack(aboutEl.getBoundingClientRect().top <= window.innerHeight * 0.45);
+      } else {
+        setIsOffTrack(pct >= 0.85);
+      }
     };
 
     const onPointerMove = (e: PointerEvent) => {
@@ -87,24 +106,27 @@ export default function App() {
 
     updateScroll();
     window.addEventListener('scroll', updateScroll, { passive: true });
+    window.addEventListener('resize', updateScroll, { passive: true });
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
     return () => {
       cancelAnimationFrame(rafId);
       lenis?.destroy();
       window.removeEventListener('scroll', updateScroll);
+      window.removeEventListener('resize', updateScroll);
       window.removeEventListener('pointermove', onPointerMove);
     };
   }, []);
 
   return (
     <div className="relative min-h-screen bg-[var(--bg)] text-[var(--ink)]">
-      <KineticCursor enabled={enable3D && !calmMode} />
+      <KineticCursor enabled={!calmMode} />
 
       {enable3D ? (
-        <Suspense fallback={<HeroFallback2D />}>
+        <Suspense fallback={<HeroFallback2D isLightTheme={isLightTheme} />}>
           <F1CircuitScene
             scrollProgressRef={scrollProgressRef}
+            lapProgressRef={lapProgressRef}
             pointerRef={pointerRef}
             isLightTheme={isLightTheme}
             calmMode={calmMode}
@@ -112,7 +134,7 @@ export default function App() {
           />
         </Suspense>
       ) : (
-        <HeroFallback2D />
+        <HeroFallback2D isLightTheme={isLightTheme} />
       )}
 
       <Navbar
@@ -123,6 +145,7 @@ export default function App() {
         onOpenCommand={() => setCommandOpen(true)}
         onOpenResume={() => setResumeOpen(true)}
         scrollPct={scrollPct}
+        isOffTrack={isOffTrack}
       />
 
       <main className="relative z-10">
@@ -143,15 +166,15 @@ export default function App() {
         <FinishLineSection onOpenResume={() => setResumeOpen(true)} />
       </main>
 
-      {enable3D && (
-        <div className="no-print fixed right-5 bottom-5 z-40 hidden md:flex items-center border border-[var(--border)] bg-[var(--surface)]/95 rounded-sm divide-x divide-[var(--border)]">
-          <span className="px-3 py-1.5 font-mono-tech text-[11px] text-[var(--ink)]">
-            F1 Lap {Math.min(Math.round((scrollPct / 0.56) * 100), 100)}%
+      {enable3D && scrollPct > 0.04 && (
+        <div className="no-print fixed right-5 bottom-5 z-40 hidden md:flex items-center border border-[#272730] bg-[#0e0e10]/95 text-[#f4f2ed] rounded-sm divide-x divide-[#272730] shadow-lg">
+          <span className="px-3 py-1.5 font-mono-tech text-[11px] text-[#d1ff00] font-semibold">
+            F1 LAP {lapPct}%
           </span>
           <button
             type="button"
             onClick={() => setCalmMode((c) => !c)}
-            className="px-3 py-1.5 font-mono-tech text-[11px] text-[var(--ink-muted)] hover:text-[var(--ink)] cursor-pointer"
+            className="px-3 py-1.5 font-mono-tech text-[11px] text-[#9b9890] hover:text-white cursor-pointer"
           >
             {calmMode ? 'Resume' : 'Calm'}
           </button>
