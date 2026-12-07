@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 920" width="800" height="920">
+  <defs>
+    <radialGradient id="bgAura" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#1b2a12"/>
+      <stop offset="55%" stop-color="#111510"/>
+      <stop offset="100%" stop-color="#0a0b09"/>
+    </radialGradient>
+    <linearGradient id="hornGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2ff66"/>
+      <stop offset="42%" stop-color="#d1ff00"/>
+      <stop offset="78%" stop-color="#7ca300"/>
+      <stop offset="100%" stop-color="#2e3f05"/>
+    </linearGradient>
+    <linearGradient id="hornShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b5e600"/>
+      <stop offset="65%" stop-color="#4e6908"/>
+      <stop offset="100%" stop-color="#182104"/>
+    </linearGradient>
+    <linearGradient id="skinShade" x1="25%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#f0f5d8"/>
+      <stop offset="45%" stop-color="#9cb56b"/>
+      <stop offset="82%" stop-color="#2e3b20"/>
+      <stop offset="100%" stop-color="#10140d"/>
+    </linearGradient>
+    <linearGradient id="cloakEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e4226"/>
+      <stop offset="50%" stop-color="#102415"/>
+      <stop offset="100%" stop-color="#070d08"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Deep Backdrop -->
+  <rect width="800" height="920" fill="url(#bgAura)"/>
+
+  <!-- Subtle Aura Rings -->
+  <circle cx="400" cy="400" r="290" fill="none" stroke="#d1ff00" stroke-opacity="0.12" stroke-width="2"/>
+  <circle cx="400" cy="400" r="340" fill="none" stroke="#d1ff00" stroke-opacity="0.07" stroke-width="1.5" stroke-dasharray="10 14"/>
+
+  <!-- Shoulders & Draped Asgardian Armor Cloak -->
+  <path d="M70 920 C95 720, 175 630, 295 592 L505 592 C625 630, 705 720, 730 920 Z" fill="url(#cloakEmerald)" stroke="#d1ff00" stroke-opacity="0.35" stroke-width="2"/>
+  <!-- High Collar Plates -->
+  <path d="M245 612 L292 548 L345 640 L265 690 Z" fill="#152818" stroke="#d1ff00" stroke-width="2.5"/>
+  <path d="M555 612 L508 548 L455 640 L535 690 Z" fill="#152818" stroke="#d1ff00" stroke-width="2.5"/>
+  <!-- Chest Gold/Volt Trim & Center Clasp -->
+  <path d="M265 690 L400 785 L535 690 L495 920 L305 920 Z" fill="#0d140e" stroke="#d1ff00" stroke-width="2"/>
+  <path d="M355 645 L400 725 L445 645 L400 668 Z" fill="url(#hornGold)"/>
+  <circle cx="400" cy="672" r="14" fill="#0a0b09" stroke="#d1ff00" stroke-width="3"/>
+
+  <!-- Neck & Jaw Shadow -->
+  <path d="M350 515 L450 515 L465 628 L335 628 Z" fill="#3a4a24"/>
+  <path d="M352 515 Q400 572 448 515 L440 555 Q400 585 360 555 Z" fill="#18210f"/>
+
+  <!-- Dramatic Sweeping Curved Horns (Back Layer) -->
+  <path d="M332 288 C265 240, 185 170, 182 58 C181 26, 204 12, 224 22 C216 95, 258 175, 344 238 Z" fill="url(#hornShadow)"/>
+  <path d="M468 288 C535 240, 615 170, 618 58 C619 26, 596 12, 576 22 C584 95, 542 175, 456 238 Z" fill="url(#hornShadow)"/>
+
+  <!-- Sweeping Curved Horns (Front Highlights) -->
+  <path d="M336 276 C272 222, 212 150, 214 48 C215 30, 224 22, 228 24 C236 108, 282 182, 355 240 Z" fill="url(#hornGold)" filter="url(#glow)"/>
+  <path d="M464 276 C528 222, 588 150, 586 48 C585 30, 576 22, 572 24 C564 108, 518 182, 445 240 Z" fill="url(#hornGold)" filter="url(#glow)"/>
+
+  <!-- Sculpted Face Silhouette -->
+  <path d="M308 320 C306 250, 342 214, 400 214 C458 214, 494 250, 492 320 C491 392, 476 462, 434 504 C416 522, 384 522, 366 504 C324 462, 309 392, 308 320 Z" fill="url(#skinShade)"/>
+  <!-- Cheekbone & Nose Shadow Planes (for crisp contour depth) -->
+  <path d="M400 220 C455 220, 490 255, 489 325 C488 394, 472 460, 432 502 C416 518, 402 520, 400 520 L400 438 L422 415 L408 345 L468 332 L400 315 Z" fill="#1d2814" fill-opacity="0.58"/>
+
+  <!-- Crown / Helmet Brow Crest -->
+  <path d="M296 318 C298 238, 340 198, 400 198 C460 198, 502 238, 504 318 L482 328 C472 288, 436 276, 400 296 C364 276, 328 288, 318 328 Z" fill="url(#hornGold)" stroke="#0e120a" stroke-width="2.5"/>
+  <!-- Crown Center Crest -->
+  <path d="M384 196 L400 156 L416 196 L400 278 Z" fill="#f2ff66" stroke="#182104" stroke-width="2"/>
+
+  <!-- Sleek Dark Hair Swept Back Around Temples -->
+  <path d="M306 318 C292 355, 294 420, 314 456 C318 415, 318 365, 322 332 Z" fill="#0d110b"/>
+  <path d="M494 318 C508 355, 506 420, 486 456 C482 415, 482 365, 478 332 Z" fill="#0d110b"/>
+
+  <!-- Intense Stylized Eyes & Brow -->
+  <path d="M332 346 L382 358 L374 366 L336 355 Z" fill="#0b0d09"/>
+  <path d="M468 346 L418 358 L426 366 L464 355 Z" fill="#0b0d09"/>
+  <ellipse cx="358" cy="366" rx="14" ry="6" fill="#d1ff00"/>
+  <ellipse cx="442" cy="366" rx="14" ry="6" fill="#d1ff00"/>
+  <circle cx="358" cy="366" r="4" fill="#0a0b09"/>
+  <circle cx="442" cy="366" r="4" fill="#0a0b09"/>
+
+  <!-- Nose Bridge Highlight & Confident Smirk -->
+  <path d="M398 344 L392 416 L404 422 L404 344 Z" fill="#e6f5b0" fill-opacity="0.72"/>
+  <path d="M366 452 Q402 470 442 442" fill="none" stroke="#0b0d09" stroke-width="4.5" stroke-linecap="round"/>
+  <path d="M380 462 Q402 472 428 456" fill="none" stroke="#d1ff00" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+</svg>
