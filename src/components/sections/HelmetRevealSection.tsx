@@ -89,9 +89,7 @@ export default function HelmetRevealSection() {
               <img
                 src={PERSONAL.media.facePath}
                 alt="Ganesh Nair portrait revealed underneath helmet"
-                className={`h-full w-full object-cover object-[50%_18%] transition-transform duration-500 ${
-                  revealAll ? 'scale-100' : 'scale-[1.03]'
-                }`}
+                className="h-full w-full object-cover object-[50%_18%] transition-transform duration-500"
               />
 
               {/* Layer A (Top): Real Helmet Photo with fallback to Lando Carbon & Volt-Lime SVG Helmet */}
@@ -104,7 +102,7 @@ export default function HelmetRevealSection() {
                     src={PERSONAL.media.helmetPath}
                     alt="Ganesh Nair wearing black and red racing helmet"
                     onError={() => setHelmetImgMissing(true)}
-                    className="h-full w-full object-cover object-[76%_28%]"
+                    className="h-full w-full object-cover object-[92%_28%] scale-[1.14] origin-[52%_38%]"
                   />
                 ) : (
                 <div className="relative flex h-full w-full flex-col items-center justify-start bg-[#0e0e10] px-6 pt-5 pb-16">
