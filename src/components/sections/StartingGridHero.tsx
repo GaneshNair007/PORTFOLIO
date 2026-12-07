@@ -74,18 +74,18 @@ export default function StartingGridHero({
           </div>
 
           <div className="lg:col-span-4 lg:flex lg:justify-end">
-            <div className="editorial-surface w-full max-w-[290px] rounded-sm p-3">
+            <div className="relative w-full max-w-[290px] overflow-hidden border border-white/15 bg-black/20">
               <div className="aspect-[4/5] overflow-hidden bg-[var(--bg)]">
                 <img
-                  src={PERSONAL.media.ieeePhotoPath}
-                  alt="Ganesh Nair holding IEEE Maharashtra Section award"
+                  src={PERSONAL.media.profilePath}
+                  alt="Ganesh Nair — personal profile photograph"
                   width={360}
                   height={450}
                   fetchPriority="high"
                   className="h-full w-full object-cover object-top"
                 />
               </div>
-              <div className="mt-2.5 flex items-center justify-between border-t border-[var(--border)] pt-2 font-mono-tech text-[11px] text-[var(--ink-muted)]">
+              <div className="mt-2.5 flex items-center justify-between border-t border-white/15 pt-2 font-mono-tech text-[11px] text-white/60">
                 <span>{PERSONAL.location}</span>
                 <span>{PERSONAL.linkedinConnectionsSnapshot.replace(' (dated profile snapshot)', '')}</span>
               </div>
