@@ -66,7 +66,7 @@ export default function StartingGridHero({
                 STORY.
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-[var(--ink-muted)] sm:text-lg">
+              <p className="mt-6 max-w-xl rounded-sm bg-[var(--bg)]/60 px-3 py-2 -mx-3 text-base leading-relaxed text-[var(--ink)]/85 backdrop-blur-[3px] sm:text-lg">
                 {PERSONAL.tagline} Second-year B.Tech AI and Machine Learning student —{' '}
                 {PERSONAL.degreeWindow} — and {PERSONAL.leadership}.
               </p>

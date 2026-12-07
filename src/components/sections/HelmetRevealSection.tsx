@@ -1,11 +1,18 @@
 import { useRef, useState } from 'react';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, Maximize2 } from 'lucide-react';
 import { PERSONAL } from '../../data/personal';
+import ImageLightbox from '../ui/ImageLightbox';
 
 export default function HelmetRevealSection() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [lensPos, setLensPos] = useState<{ x: number; y: number } | null>(null);
   const [revealAll, setRevealAll] = useState(false);
+  const [helmetImgMissing, setHelmetImgMissing] = useState(false);
+  const [lightboxItem, setLightboxItem] = useState<{
+    title: string;
+    subtitle: string;
+    imageUrl: string;
+  } | null>(null);
 
   const updatePointer = (clientX: number, clientY: number) => {
     const el = containerRef.current;
@@ -78,22 +85,28 @@ export default function HelmetRevealSection() {
               data-cursor="LENS"
               className="relative aspect-[4/5] w-full overflow-hidden rounded-sm border border-[var(--paper-border)] bg-[#0e0e10] select-none shadow-xl"
             >
-              {/* Layer B (Underneath): Ganesh Nair Real Portrait (face aligned to helmet visor when lens-peeking) */}
+              {/* Layer B (Underneath): Ganesh Nair Real Close-Up Portrait */}
               <img
                 src={PERSONAL.media.facePath}
                 alt="Ganesh Nair portrait revealed underneath helmet"
-                className={`h-full w-full object-cover transition-transform duration-500 ${
-                  revealAll
-                    ? 'object-top scale-100'
-                    : 'object-[50%_12%] scale-[1.24] origin-[50%_14%]'
+                className={`h-full w-full object-cover object-[50%_18%] transition-transform duration-500 ${
+                  revealAll ? 'scale-100' : 'scale-[1.03]'
                 }`}
               />
 
-              {/* Layer A (Top): Lando-inspired Carbon & Electric Volt-Lime Racing Helmet */}
+              {/* Layer A (Top): Real Helmet Photo with fallback to Lando Carbon & Volt-Lime SVG Helmet */}
               <div
                 className="pointer-events-none absolute inset-0 transition-opacity duration-200"
                 style={maskStyle}
               >
+                {!helmetImgMissing ? (
+                  <img
+                    src={PERSONAL.media.helmetPath}
+                    alt="Ganesh Nair wearing black and red racing helmet"
+                    onError={() => setHelmetImgMissing(true)}
+                    className="h-full w-full object-cover object-[76%_28%]"
+                  />
+                ) : (
                 <div className="relative flex h-full w-full flex-col items-center justify-start bg-[#0e0e10] px-6 pt-5 pb-16">
                   <div
                     className="pointer-events-none absolute inset-0 opacity-20"
@@ -197,6 +210,7 @@ export default function HelmetRevealSection() {
                     </text>
                   </svg>
                 </div>
+                )}
               </div>
 
               {/* Clean circular lens border ring following cursor */}
@@ -283,7 +297,61 @@ export default function HelmetRevealSection() {
             </figure>
           </div>
         </div>
+
+        {/* Lando-style OFF TRACK Editorial Photo Strip */}
+        <div className="mt-16 border-t border-[var(--paper-border)] pt-10">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="font-mono-tech text-xs font-bold uppercase tracking-widest text-[var(--paper-muted)]">
+                OFF TRACK · VISUAL ARCHIVE
+              </p>
+              <h3 className="mt-1 font-display text-2xl font-extrabold uppercase text-[var(--paper-ink)] sm:text-3xl">
+                Away from the terminal
+              </h3>
+            </div>
+            <span className="font-mono-tech text-xs text-[var(--paper-muted)]">
+              Click any frame to inspect
+            </span>
+          </div>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {PERSONAL.media.offTrackPhotos.map((photo) => (
+              <button
+                key={photo.src}
+                type="button"
+                onClick={() =>
+                  setLightboxItem({
+                    title: photo.label,
+                    subtitle: `${photo.tag} · ${PERSONAL.name}`,
+                    imageUrl: photo.src,
+                  })
+                }
+                data-cursor="VIEW"
+                className="paper-card group relative overflow-hidden rounded-sm p-2.5 text-left cursor-pointer"
+              >
+                <div className="relative aspect-[3/4] overflow-hidden bg-[#0e0e10]">
+                  <img
+                    src={photo.src}
+                    alt={photo.label}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                  <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-sm bg-[#0e0e10]/85 px-2 py-1 font-mono-tech text-[10px] text-[#d1ff00]">
+                    <Maximize2 className="h-3 w-3" />
+                    <span>Open</span>
+                  </span>
+                </div>
+                <div className="mt-2.5 flex items-center justify-between font-mono-tech text-[11px]">
+                  <span className="font-semibold text-[var(--paper-ink)]">{photo.label}</span>
+                  <span className="text-[var(--paper-muted)]">{photo.tag}</span>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
+
+      <ImageLightbox item={lightboxItem} onClose={() => setLightboxItem(null)} />
     </section>
   );
 }

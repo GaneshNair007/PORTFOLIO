@@ -23,10 +23,43 @@ export const PERSONAL = {
     "Off the keyboard, I coordinate AIML community sessions at GDSC SIT, compete in national and online hackathons, and keep pushing new experiments through the garage."
   ],
   media: {
-    facePath: '/images/portrait/ganesh-ieee-trophy.jpg',
+    helmetPath: '/images/portrait/helmet.jpg',
+    facePath: '/images/portrait/face.jpg',
     codexPhotoPath: '/images/portrait/ganesh-build-codex.jpg',
     ieeePhotoPath: '/images/portrait/ganesh-ieee-trophy.jpg',
     avatarUrl: 'https://avatars.githubusercontent.com/u/232020027?v=4',
+    offTrackPhotos: [
+      {
+        src: '/images/portrait/offtrack-ocean.jpg',
+        label: 'Coastal reset',
+        tag: 'OFF TRACK · 01',
+      },
+      {
+        src: '/images/portrait/offtrack-lab.jpg',
+        label: 'Campus build lab',
+        tag: 'ON CAMPUS · 02',
+      },
+      {
+        src: '/images/portrait/offtrack-mural.jpg',
+        label: 'Pune street art',
+        tag: 'OFF TRACK · 03',
+      },
+      {
+        src: '/images/portrait/offtrack-sunset.jpg',
+        label: 'Golden hour by the lake',
+        tag: 'OFF TRACK · 04',
+      },
+      {
+        src: '/images/portrait/offtrack-portrait.jpg',
+        label: 'Between builds',
+        tag: 'PORTRAIT · 05',
+      },
+      {
+        src: '/images/portrait/offtrack-night.jpg',
+        label: 'Waterfront night',
+        tag: 'OFF TRACK · 06',
+      },
+    ],
   },
   independentSkills: [
     {
